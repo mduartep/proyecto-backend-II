@@ -1,0 +1,5 @@
+# excluyo node_modules
+/node_modules
+
+# excluyo .env
+.env
