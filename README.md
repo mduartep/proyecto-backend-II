@@ -29,17 +29,20 @@ node src/app.js
 
 ## Estructura de carpetas
 
+A continuación se detalla la arquitectura de directorios y la responsabilidad de cada módulo dentro de la carpeta `src/`:
+
+```text
 src/
-|-- app.js               # Punto de entrada y levanta el servidor
-|-- config/              # carpeta con configuraciones (base datos y ambiente)
-|-- routes/              # Definición de rutas
-|-- controllers/         # Controladores
-|-- services/            # Reglas de negocio
-|-- repositories/        # 
-|-- dao/                 # 
-|-- models/              # Schemas de Mongoose
-|-- middlewares/         # Middlewares
-|-- utils/               # Funciones generales
+├── app.js               # Punto de entrada y configuración/arranque del servidor
+├── config/              # Configuraciones globales (base de datos, variables de entorno)
+├── routes/              # Definición de rutas y endpoints de la API
+├── controllers/         # Controladores (manejo de peticiones HTTP y respuestas)
+├── services/            # Lógica y reglas de negocio
+├── repositories/        # Patrón Repository (capa de abstracción sobre el acceso a datos)
+├── dao/                 # Data Access Object (operaciones directas con la base de datos)
+├── models/              # Modelos y esquemas de datos (Mongoose)
+├── middlewares/         # Middlewares (autenticación, validación, manejo de errores)
+└── utils/               # Funciones auxiliares y utilidades generales
 
 
 ## Enpoints
