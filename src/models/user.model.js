@@ -2,12 +2,25 @@ import {Schema, model} from "mongoose"
 
 const userSchema = new Schema(
   {
+    first_name: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    last_name: {
+        type: String,
+        required: true,
+        trim: true
+    },
     email: {
       type: String,
       required: true,
       unique: true,
       lowercase: true,
-      trim: true
+      trim: true,
+      match: [/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+            "el formato de email no es válido"
+      ]
     },
     password: {
       type: String,
@@ -24,4 +37,5 @@ const userSchema = new Schema(
   }
 )
 
-export const userModel = model('user', userSchema);
+const userModel = model("user", userSchema);
+export default userModel;

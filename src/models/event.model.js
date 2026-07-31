@@ -33,4 +33,5 @@ const eventSchema = new Schema(
     }
 );
 
-export const eventModel = model ("event", eventSchema);
+const eventModel = model ("event", eventSchema);
+export default eventModel;

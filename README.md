@@ -5,6 +5,7 @@ Este proyecto es una API desarrollada como parte del Curso de Backend II en Code
 
 La plataforma a trabajar es la GESTION DE OBRAS DE TEATRO y su venta de ticket.
 
+## Entrega 1
 Para 1ra entrega, sólo se incorpora punto de entrada, rutas, controladores y modelos (crequeo de salud, usuarios y eventos).   
 En 1ra clase solo vimos que levantara el servicio y no vimos respuestas de los distintos Endpoints habilitados.  Por mi parte al servicio de Salud (Health) le puse que indicara mensajes en la consola por servicio OK o con problemas, pero no incorporé respuesta (no lo vimos en clase 1)
 
@@ -18,9 +19,11 @@ En 1ra clase solo vimos que levantara el servicio y no vimos respuestas de los d
 
 ## Instalación inicial desde Node
 
+Para primera entrega
+   npm install dotenv express mongoose
 
-npm install dotenv express mongoose
-
+Para segunda entrega 
+   npm install bcrypt
 
 ## Para ejecutar
 
@@ -60,4 +63,85 @@ Eventos
     Descripción: Obtiene el listado de todos los usuarios.
 
 
+
+## Entrega 2
+
+Para 2da entrega, se completan datos del usuario (first_name y last_name). En email se agrega regla de validar formato de email
+Se usa Bcrypt para hashear la password del usuario y se crea ruta sessions/register para registrar un nuevo usuario
+Previo a guardar el usuario, se validan campos obligatorios, que password tenga un largo igual o mayor a 8
+Se crea session.service para validaciones de negocio de los datos de la sesion
+La respuesta cuando se cree el usuario no incluye la password
+
+## Tecnologías utilizadas (completa)
+- Node.js
+- Express.js
+- MongoDB & Mongoose
+- Dotenv (Manejo de variables de entorno)
+- Bcrypt
+
+
+## Instalación de componentes
+
+Para esta entrega 
+   npm install bcrypt
+
+
+## Para probar
+
+Para probar usando Postman
+
+Caso 1:
+    Metodo:  POST
+    URL:     http://localhost:3000/api/sessions/register
+    Body (json)
+            {
+                "first_name": "Ana",
+                "last_name": "Pérez",
+                "email": "ana@mail.com",
+                "password": "Secreta123"
+            }
+
+Respuesta esperada:
+    codigo:  201
+    Json de respuesta:
+    {
+        "status": "success",
+        "payload": {
+            "id": "123a...",
+            "first_name": "Ana",
+            "last_name": "Pérez",
+            "email": "ana@mail.com",
+            "role": "user"
+        }
+    }
+
+Caso 2:
+
+    Si ya se ejecutó el caso 1, y se vuelve a gatillar el Postman
+
+Respuesta esperada:
+    codigo:  409
+    Json de respuesta:
+    {
+        "status": "error",
+        "error": "El email ya está registrado"
+    }
+
+Caso 3
+    Metodo:  POST
+    URL:     http://localhost:3000/api/sessions/register
+    Body (json)
+            {
+                "first_name": "Ana",
+                "email": "ana@mail.com",
+                "password": "Secreta123"
+            }
+
+Respuesta esperada:
+    codigo:  400
+    Json de respuesta:
+    {
+        "status": "error",
+        "error": "Faltan campos obligatorios"
+    }
 
