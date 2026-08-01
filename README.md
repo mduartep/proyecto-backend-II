@@ -248,3 +248,119 @@ Respuesta esperada:
         "status": "error",
         "message": "Credenciales inválidas"
     }
+
+
+
+## Entrega 4
+
+En pre-entrega 4 no se incorporan nuevas rutas, sino que se modifica la forma de autenticación o validación utilizando Passport.
+se crea passport.config donde se incorporan estategias locales para register, login y current, de esta forma se traspasan las validaciones desde los middlewares hacia estas estrategias con passport
+
+### Tecnologías utilizadas (completa)
+- Node.js
+- Express.js
+- MongoDB & Mongoose
+- Dotenv (Manejo de variables de entorno)
+- Bcrypt
+- jsonwebtoken (JWT)
+- cookie-parser
+- passport
+- passport-local
+- passport-jwt
+
+
+### Instalación de componentes
+
+    npm install passport passport-local passport-jwt
+
+### Para probar
+
+Para probar usando Postman
+
+#### Caso 1:
+    Metodo:  POST
+    URL:     http://localhost:3000/api/sessions/register
+    Body (json)
+            {
+                "first_name": "Ana",
+                "last_name": "Pérez",
+                "email": "ana@mail.com",
+                "password": "Secreta123"
+            }
+
+    Acá la respuesta esperada era 'Ya existe un usuario registrado con ese email' pero no he descubierto porque me retorna "Unauthorized"
+
+#### Caso 2:
+    Metodo:  POST
+    URL:     http://localhost:3000/api/sessions/register
+    Body (json)
+            {
+                "first_name": "Marcelo",
+                "last_name": "Duarte",
+                "email": "marcelo@mail.com",
+                "password": "ClaveSecreta123"
+            }
+
+    Respuesta esperada:
+    {
+        "status": "success",
+        "message": "Usuario registrado correctamente",
+        "payload": {
+            "id": "6a6...",
+            "first_name": "Marcelo",
+            "last_name": "Duarte",
+            "email": "marcelo@mail.com",
+            "role": "user"
+        }
+    }
+
+#### Caso 3:
+    Metodo:  POST
+    URL:     http://localhost:3000/api/sessions/login
+    Body (json)
+            {
+                "email": "marcelo@mail.com",
+                "password": "ClaveSecreta123"
+            }
+
+Respuesta esperada:
+    codigo:  201
+    Json de respuesta:
+    {
+        "status": "success",
+        "message": "Login exitoso"
+    }
+
+    revisar las cookies en postman y ahi está la cookie currentUser
+
+
+#### Caso 4:
+    Metodo:  GET
+    URL:     http://localhost:3000/api/sessions/current
+ 
+
+Respuesta esperada:
+
+    si ya se hizo login previamente
+    {
+        "status": "success",
+        "payload": {
+            "id": "6a6...",
+            "email": "marcelo@mail.com",
+            "role": "user"
+        }
+    }
+
+    Si no se ha hecho login previamente me aparece "Unauthorized".  No he logrado que me aparezca mensaje "Usuario no autenticado"
+
+
+#### Caso 4:
+    Si en postman se cambia el email o password de la persona registrada y se gatilla /api/sessions/login
+
+Respuesta esperada:
+    {
+        "status": "error",
+        "message": "Credenciales inválidas"
+    }
+
+    me aparece "Unauthorized".  No he logrado que me aparezca mensaje "Usuario no autenticado"
