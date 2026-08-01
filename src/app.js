@@ -1,6 +1,8 @@
 import express from 'express';
 import { connectDB } from './config/database.js';
 import { env } from './config/env.js';
+import cookieParser from "cookie-parser";
+
 
 import userRouter from './routes/user.route.js';
 import ticketRouter from './routes/ticket.route.js';
@@ -13,6 +15,7 @@ const app = express()
 // Middlewares
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser(env.COOKIE_SECRET));
 
 
 app.use( "/api/users",userRouter)

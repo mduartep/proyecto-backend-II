@@ -1,4 +1,4 @@
-## PROYECTO BACKEND II
+# PROYECTO BACKEND II
 
 ## Descripción y Temática
 Este proyecto es una API desarrollada como parte del Curso de Backend II en Coderhouse. 
@@ -10,14 +10,14 @@ Para 1ra entrega, sólo se incorpora punto de entrada, rutas, controladores y mo
 En 1ra clase solo vimos que levantara el servicio y no vimos respuestas de los distintos Endpoints habilitados.  Por mi parte al servicio de Salud (Health) le puse que indicara mensajes en la consola por servicio OK o con problemas, pero no incorporé respuesta (no lo vimos en clase 1)
 
 
-## Tecnologías utilizadas
+### Tecnologías utilizadas
 - Node.js
 - Express.js
 - MongoDB & Mongoose
 - Dotenv (Manejo de variables de entorno)
 
 
-## Instalación inicial desde Node
+### Instalación inicial desde Node
 
 Para primera entrega
    npm install dotenv express mongoose
@@ -25,12 +25,12 @@ Para primera entrega
 Para segunda entrega 
    npm install bcrypt
 
-## Para ejecutar
+### Para ejecutar
 
 node src/app.js
 
 
-## Estructura de carpetas
+### Estructura de carpetas
 
 A continuación se detalla la arquitectura de directorios y la responsabilidad de cada módulo dentro de la carpeta `src/`:
 
@@ -46,9 +46,9 @@ src/
 ├── models/              # Modelos y esquemas de datos (Mongoose)
 ├── middlewares/         # Middlewares (autenticación, validación, manejo de errores)
 └── utils/               # Funciones auxiliares y utilidades generales
+```
 
-
-## Enpoints
+### Enpoints
 
 Chequeo de Salud
     GET /api/health       
@@ -72,7 +72,7 @@ Previo a guardar el usuario, se validan campos obligatorios, que password tenga 
 Se crea session.service para validaciones de negocio de los datos de la sesion
 La respuesta cuando se cree el usuario no incluye la password
 
-## Tecnologías utilizadas (completa)
+### Tecnologías utilizadas (completa)
 - Node.js
 - Express.js
 - MongoDB & Mongoose
@@ -80,13 +80,13 @@ La respuesta cuando se cree el usuario no incluye la password
 - Bcrypt
 
 
-## Instalación de componentes
+### Instalación de componentes
 
 Para esta entrega 
    npm install bcrypt
 
 
-## Para probar
+### Para probar
 
 Para probar usando Postman
 
@@ -145,3 +145,30 @@ Respuesta esperada:
         "error": "Faltan campos obligatorios"
     }
 
+
+
+## Entrega 3
+
+Para la pre-entrega3, se implementa el inicio de sesion (login) a través del uso de token (JWT) y creación de cookie.
+
+
+Para 2da entrega, se completan datos del usuario (first_name y last_name). En email se agrega regla de validar formato de email
+Se usa Bcrypt para hashear la password del usuario y se crea ruta sessions/register para registrar un nuevo usuario
+Previo a guardar el usuario, se validan campos obligatorios, que password tenga un largo igual o mayor a 8
+Se crea session.service para validaciones de negocio de los datos de la sesion
+La respuesta cuando se cree el usuario no incluye la password
+
+### Tecnologías utilizadas (completa)
+- Node.js
+- Express.js
+- MongoDB & Mongoose
+- Dotenv (Manejo de variables de entorno)
+- Bcrypt
+- jsonwebtoken (JWT)
+- cookie-parser
+
+
+### Instalación de componentes
+
+Para esta entrega 
+   npm install jsonwebtoken cookie-parser

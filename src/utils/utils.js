@@ -12,3 +12,7 @@ export async function isValidPassword(password, hashedPassword)  {
 export async function normalizeEmail(email) {
     return email.toLowerCase().trim();
 }
+
+export async function isValidPassword(password, hashedPassword) {
+    return await compare(password, hashedPassword);
+}

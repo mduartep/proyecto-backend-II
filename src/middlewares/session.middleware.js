@@ -1,5 +1,8 @@
 import userModel from "../models/user.model.js";
 import { normalizeEmail } from "../utils/utils.js";
+import {env} from "../config/env.js";
+import jwt from "jsonwebtoken";
+import { verifyToken } from "../utils.js";
 
 export async function userExists(req, res, next) {
     const { email } = req.body;
@@ -32,4 +35,16 @@ export async function ValidateUser(req, res, next) {
     if (user != null) res.status(409).json({ status: "error", error: "El email ya está registrado" });
     req.user = user;
     next();
+}
+
+
+export async function validToken(req, res, next ) {
+    try{
+        const token = jwt.verify( req.query.token , env.JWT_SECRET );
+        req.userJWT = token;
+        next();
+    }catch( error ){
+        res.status(500).json({status: "error", error: error});
+    }
+
 }

@@ -40,3 +40,29 @@ export async function register(req, res, next) {
         res.status(406).json({ status: "error", error: error.message });
     }
 }
+
+export async function login(req, res, next) {
+    try {
+        const { user } = req;
+        const { password } = req.body;
+
+        if ( await isValidPassword(password, user.password)) {
+            const sessionData = {
+                email: user.email,
+                role: user.role
+            }
+
+            //TODO: secret -> guardar en variables de entorno 
+            //TODO: expiresIn -> guardar en variables de entorno 
+
+            const token = jwt.sign(sessionData,'123456',{expiresIn:'1h'});
+
+            res.status(200).json(token);
+        } else {
+            res.status(401).json({ message: "Credenciales inválidas" });
+
+        }
+    } catch (error) {
+        res.status(401).json({ error: error.message });
+    }
+}
