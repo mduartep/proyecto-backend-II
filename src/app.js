@@ -9,13 +9,18 @@ import ticketRouter from './routes/ticket.route.js';
 import eventRouter from './routes/event.route.js';
 import healthRouter from './routes/health.route.js';
 import sessionRouter from './routes/session.route.js';
+import passport from 'passport';
+import './config/passport.config.js';
 
 const app = express()
 
 // Middlewares
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser(env.COOKIE_SECRET));
+app.use(cookieParser());
+
+// passport
+app.use(passport.initialize());
 
 
 app.use( "/api/users",userRouter)
