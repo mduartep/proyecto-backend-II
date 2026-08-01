@@ -90,7 +90,7 @@ Para esta entrega
 
 Para probar usando Postman
 
-Caso 1:
+#### Caso 1:
     Metodo:  POST
     URL:     http://localhost:3000/api/sessions/register
     Body (json)
@@ -115,7 +115,7 @@ Respuesta esperada:
         }
     }
 
-Caso 2:
+#### Caso 2:
 
     Si ya se ejecutó el caso 1, y se vuelve a gatillar el Postman
 
@@ -127,7 +127,7 @@ Respuesta esperada:
         "error": "El email ya está registrado"
     }
 
-Caso 3
+#### Caso 3
     Metodo:  POST
     URL:     http://localhost:3000/api/sessions/register
     Body (json)
@@ -147,16 +147,13 @@ Respuesta esperada:
 
 
 
+
 ## Entrega 3
 
 Para la pre-entrega3, se implementa el inicio de sesion (login) a través del uso de token (JWT) y creación de cookie.
+Para login se validará previamente que token sea válido
+Se separan funciones que estaban incluidas en utils.js en componentes específicas para jwt y hash
 
-
-Para 2da entrega, se completan datos del usuario (first_name y last_name). En email se agrega regla de validar formato de email
-Se usa Bcrypt para hashear la password del usuario y se crea ruta sessions/register para registrar un nuevo usuario
-Previo a guardar el usuario, se validan campos obligatorios, que password tenga un largo igual o mayor a 8
-Se crea session.service para validaciones de negocio de los datos de la sesion
-La respuesta cuando se cree el usuario no incluye la password
 
 ### Tecnologías utilizadas (completa)
 - Node.js
@@ -172,3 +169,82 @@ La respuesta cuando se cree el usuario no incluye la password
 
 Para esta entrega 
    npm install jsonwebtoken cookie-parser
+
+## Rutas implementadas en esta entrega
+
+    Login — POST /api/sessions/login
+    Current User — GET /api/sessions/current
+    Logout — POST /api/sessions/logout
+
+
+### Para probar
+
+Para probar usando Postman
+
+#### Caso 1:
+    Metodo:  POST
+    URL:     http://localhost:3000/api/sessions/login
+    Body (json)
+            {
+                "email": "ana@mail.com",
+                "password": "Secreta123"
+            }
+
+Respuesta esperada:
+    codigo:  201
+    Json de respuesta:
+    {
+        "status": "success",
+        "message": "Login exitoso",
+        "token": "eyJ..."
+    }
+
+    revisar las cookies en postman y ahi está la cookie currentUser
+
+
+#### Caso 2:
+    Metodo:  GET
+    URL:     http://localhost:3000/api/sessions/current
+ 
+
+Respuesta esperada:
+    si no se ha hecho login previamente
+    {
+        "status": "error",
+        "message": "No autenticado"
+    }
+
+    si ya se hizo login previamente
+    {
+        "status": "success",
+        "payload": {
+            "id": "6a6...",
+            "email": "ana@mail.com",
+            "role": "user",
+        }
+    }
+
+
+#### Caso 3:
+    Metodo:  POST
+    URL:     http://localhost:3000/api/sessions/logout
+ 
+
+Respuesta esperada:
+    {
+        "status": "success",
+        "message": "Sesión cerrada"
+    }
+
+    revisar las cookies en postman.  Ya no debería estar la cookie currentUser
+    si se gatilla nuevamente /api/sessions/current la respuesta debe ser "No autenticado"
+
+
+#### Caso 4:
+    Si en postman se cambia el email o password de la persona registrada y se gatilla /api/sessions/login
+
+Respuesta esperada:
+    {
+        "status": "error",
+        "message": "Credenciales inválidas"
+    }

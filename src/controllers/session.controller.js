@@ -1,5 +1,8 @@
 import userModel from "../models/user.model.js";
-import { createHash, normalizeEmail } from "../utils/utils.js";
+import { normalizeEmail } from "../utils/utils.js";
+import { createHash, isValidPassword } from "../utils/hash.js";
+import { generateToken } from "../utils/jwt.js";
+import { env } from "../config/env.js";
 
 export async function register(req, res, next) {
 
@@ -44,25 +47,56 @@ export async function register(req, res, next) {
 export async function login(req, res, next) {
     try {
         const { user } = req;
-        const { password } = req.body;
+        const { email, password } = req.body;
+
+        if (!email || !password) {
+            return res.status(400).json({ status: 'error', message: 'Faltan datos obligatorios' });
+        }
 
         if ( await isValidPassword(password, user.password)) {
             const sessionData = {
+                id: user._id,
                 email: user.email,
                 role: user.role
             }
+            // generar token JWT
+            const token = await generateToken(sessionData);
 
-            //TODO: secret -> guardar en variables de entorno 
-            //TODO: expiresIn -> guardar en variables de entorno 
-
-            const token = jwt.sign(sessionData,'123456',{expiresIn:'1h'});
-
-            res.status(200).json(token);
+            // guardar la cookie
+           res.cookie('currentUser', token, {
+                        httpOnly: true,
+                        maxAge: 3600000, // 1 hora
+                        sameSite: 'lax',
+                        secure: env.NODE_ENV === 'production' // true solo en producción
+                    }
+            );
+            res.cookie("currentUser", token, { signed: true, httpOnly: true, maxAge: 3600000 })
+            res.status(200).json({status: "success", message: "Login exitoso", token: token});
         } else {
-            res.status(401).json({ message: "Credenciales inválidas" });
-
+            res.status(401).json({ status: "error", message: "Credenciales inválidas" });
         }
     } catch (error) {
-        res.status(401).json({ error: error.message });
+        res.status(401).json({ status: "error", message: error.message });
     }
 }
+
+export async function currentUser(req,res,next){
+    try{
+        res.status(200).json({
+                            status: 'success',
+                            payload: {
+                                id: req.user.id || req.user._id,
+                                email: req.user.email,
+                                role: req.user.role
+                            }
+        });
+    }catch( error ){
+        res.status(500).json({ status: "error", message: error.message });
+    }
+}
+
+export const logout = (req, res) => {
+    // Borrar la cookie
+    res.clearCookie('currentUser');
+    res.status(200).json({ status: 'success', message: 'Sesión cerrada' });
+};

@@ -7,7 +7,7 @@ export async function generateToken(user) {
 };
 
 // Validar token
-export async function validateToken(token) {
+export async function verifyToken(token) {
     return jwt.verify(token, env.JWT_SECRET);
 };
 

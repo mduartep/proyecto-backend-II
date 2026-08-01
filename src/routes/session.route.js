@@ -1,11 +1,12 @@
 import { Router } from "express";
-import { register, login, current } from "../controllers/session.controller.js";
-import { ValidateUser, userExists, validToken } from "../middlewares/session.middleware.js";
+import { register, login, currentUser, logout } from "../controllers/session.controller.js";
+import { validateUser, userExists, validToken } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
-router.post("/register", ValidateUser, register);
+router.post("/register", validateUser, register);
 router.post("/login", userExists, login);
-router.get("/current" , validToken, current );
+router.post('/logout', logout);
+router.get("/current" , validToken, currentUser );
 
 export default router;
