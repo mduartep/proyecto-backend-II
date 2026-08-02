@@ -873,3 +873,4 @@ base datos de usuarios
         "status": "error",
         "message": "No se pueden modificar eventos cancelados"
     }
+
