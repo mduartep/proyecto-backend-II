@@ -364,3 +364,212 @@ Respuesta esperada:
     }
 
     me aparece "Unauthorized".  No he logrado que me aparezca mensaje "Usuario no autenticado"
+
+
+
+## Entrega 5
+
+En pre-entrega 5 se implementa un control sobre las acciones que pueden realizar los usuarios en los eventos de acuerdo a su rol
+Se implementa respuestas de error 401 (usuario no autenticado) y 403 (usuario sin permisos)
+Se incorporan middlewares para validar la autenticación y para revisar la autorización de los usuarios de acuerdo al rol que tienen
+
+
+### Matriz de Permisos (Roles)
+
+| Acción | `user` | `organizer` | `admin` |
+| ------ | ------ | ------ | ------ |
+| Consultar eventos publicados | Si | Si | Si |
+| Crear eventos |   | Si | Si |
+| Modificar eventos propios |   | Si | Si |
+| Modificar cualquier evento |   |   | Si |
+
+
+### Para probar
+
+Se edita base datos para 3 usuarios (uno como admin y dos como organizer)
+
+    id: 6a6c251b96644cca13e6e708
+    first_name: "Ana"
+    last_name: "Pérez"
+    email: "ana@mail.com"
+    role: "user"
+
+    id: 6a6e5476f533df3beb8d7c31
+    first_name: "Marcelo"
+    last_name: "Duarte"
+    email: "marcelo@mail.com"
+    role: "admin"
+
+    id: 6a6e5b2e480565606a0df6ac
+    first_name: "Patricio"
+    last_name: "Pino"
+    email: "patricio@mail.com"
+    role: "organizer"
+
+    _id: 6a6eba9efd9940335d653bcc
+    first_name: "Jose"
+    last_name: "Duarte"
+    email: "jose@mail.com"
+    role: "organizer"
+
+#### Caso 1:
+    En postman se elimina cookie
+
+    Metodo:  GET
+    URL:     http://localhost:3000/api/sessions/current
+
+    Respuesta esperada:
+    cotigo HTTP 401 Unauthorized 
+
+    Se ejecuta login para usuario con rol "user"
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/sessions/login
+    Body (json)
+    {
+        "email": "ana@mail.com",
+        "password": "Secreta123"
+    }
+
+    Respuesta esperada:
+    {
+        "status": "success",
+        "message": "Login correcto"
+    }
+
+    se ejecuta /api/events
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/events
+    Body (json)
+    {
+        "name": "El Padrino",
+        "date": "2026-08-20T22:30:00Z",
+        "place": "Ahumada 123",
+        "price": 12345,
+        "capacity": 200,
+        "status": true
+    }
+
+    Respuesta esperada:   403 Forbidden
+
+    {
+        "status": "error",
+        "message": "No tiene permisos para realizar esta acción"
+    }
+
+
+#### Caso 2:
+    Se ejecuta login para usuario con rol "organizer"
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/sessions/login
+    Body (json)
+    {
+        "email": "patricio@mail.com",
+        "password": "SecretaClave123"
+    }
+
+    Respuesta esperada:
+    {
+        "status": "success",
+        "message": "Login correcto"
+    }
+
+    se ejecuta /api/events
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/events
+    Body (json)
+    {
+        "name": "El Padrino",
+        "date": "2026-08-20T22:30:00Z",
+        "place": "Ahumada 123",
+        "price": 12345,
+        "capacity": 200,
+        "status": true
+    }
+
+    Respuesta esperada:   201  Created
+
+    {
+        "status": "success",
+        "payload": {
+            "name": "El Padrino",
+            "date": "2026-08-20T22:30:00.000Z",
+            "place": "Ahumada 123",
+            "price": 12345,
+            "capacity": 200,
+            "organizer": "6a6e5b2e480565606a0df6ac",
+            "status": true,
+            "_id": "6a6eb5174983a00177b47601",
+            "__v": 0
+        }
+    }
+
+    hacer login con otro usuario que tenga rol organizer (jose@mail.com) para intentar modificar evento que creo el otro organizer
+
+    Metodo:  PUT
+    URL:     http://localhost:3000/api/events/6a6eb5174983a00177b47601
+    Body (json)
+    {
+        "name": "El Padrino",
+        "date": "2026-08-20T22:30:00Z",
+        "place": "Ahumada 000",
+        "price": 12345,
+        "capacity": 200,
+        "status": true
+    }
+
+    Respuesta esperada:  403  Forbidden
+    {
+        "status": "error",
+        "message": "No tiene permiso para modificar un evento que no creo"
+    }
+
+#### Caso 3:
+    Se ejecuta login para usuario con rol "admin"
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/sessions/login
+    Body (json)
+    {
+        "email": "marcelo@mail.com",
+        "password": "ClaveSecretaClave"
+    }
+
+    Respuesta esperada:
+    {
+        "status": "success",
+        "message": "Login correcto"
+    }
+
+    se ejecuta modificacion de evento
+
+    Metodo:  PUT
+    URL:     http://localhost:3000/api/events/6a6eb5174983a00177b47601
+    Body (json)
+    {
+        "name": "El Padrino",
+        "date": "2026-08-20T22:30:00Z",
+        "place": "Ahumada 000",
+        "price": 12345,
+        "capacity": 200,
+        "status": true
+    }
+
+    Respuesta esperada:  200 OK
+    {
+        "status": "success",
+        "payload": {
+            "_id": "6a6eb5174983a00177b47601",
+            "name": "El Padrino",
+            "date": "2026-08-20T22:30:00.000Z",
+            "place": "Ahumada 000",
+            "price": 12345,
+            "capacity": 200,
+            "organizer": "6a6e5b2e480565606a0df6ac",
+            "status": true,
+            "__v": 0
+        }
+    }
