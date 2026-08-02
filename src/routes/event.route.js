@@ -1,22 +1,32 @@
 import { Router } from 'express';
-import { passportCall } from '../middlewares/auth.middleware.js';
+import passport from 'passport';
 import { authorizeRoles } from '../middlewares/authorize.middleware.js';
-import { getAllEvent, createEvent, updateEvent } from '../controllers/event.controller.js';
+import { getEvents, createEvent, updateEvent, getEventById, cancelEvent } from '../controllers/event.controller.js';
 
 const router = Router();
 
-router.get("/", getAllEvent);
+// Middleware parael uso de passport
+const authenticate = passport.authenticate('current', { session: false });
 
-router.post('/', 
-    passportCall('current'), 
-    authorizeRoles('organizer', 'admin'), 
-    createEvent
-);
 
-router.put('/:id', 
-    passportCall('current'), 
-    authorizeRoles('organizer', 'admin'), 
-    updateEvent
-);
+
+// Rutas Públicas
+
+// ver todos los eventos
+router.get("/", getEvents);
+// ver un evento específico
+router.get("/:id", getEventById);
+
+// Rutas Privadas
+
+// Crear un evento (solo organizadores y administradores)
+router.post('/', authenticate, authorizeRoles('organizer', 'admin'), createEvent);
+
+// Actualizar un evento (solo organizadores y administradores)
+router.put('/:id', authenticate, authorizeRoles('organizer', 'admin'), updateEvent);
+
+// Cancelar un evento (solo organizadores y administradores)
+router.patch('/:id/status', authenticate, authorizeRoles('organizer', 'admin'), cancelEvent);
+
 
 export default router;
