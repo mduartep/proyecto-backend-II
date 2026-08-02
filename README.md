@@ -874,3 +874,334 @@ base datos de usuarios
         "message": "No se pueden modificar eventos cancelados"
     }
 
+
+
+## Entrega 7
+
+En pre-entrega 7 se define estructura de ticketModel
+Se incorpora DAO y Repository de tickets, como también se incorpora en services la logica de negocio de tickets. 
+Se instala nodemailer para notificaciones, por lo que se incorporan nuevas variables de entorno
+ no se incorporan nuevas rutas, sino que se modifica la forma de autenticación o validación utilizando Passport.
+se crea passport.config donde se incorporan estategias locales para register, login y current, de esta forma se traspasan las validaciones desde los middlewares hacia estas estrategias con passport
+
+### Tecnologías utilizadas (completa)
+- Node.js
+- Express.js
+- MongoDB & Mongoose
+- Dotenv (Manejo de variables de entorno)
+- Bcrypt
+- jsonwebtoken (JWT)
+- cookie-parser
+- passport
+- passport-local
+- passport-jwt
+- nodemailer
+
+
+### Instalación de componentes
+
+    npm install nodemailer
+
+
+
+### Matriz de Permisos (Roles)
+
+| Acción | User | Organizer | Admin |
+| ------ | ------ | ------ | ------ |
+| Ver eventos publicados | Si | Si | Si |
+| Crear eventos |   | Si | Si |
+| Modificar/cancelar eventos **propios** |   | Si | Si |
+| Modificar/cancelar **cualquier** evento |   |   | Si |
+| Cancelar **ticket propio** | Si | Si | Si |
+
+
+
+##  Reglas de Negocio Clave
+**Eventos:** No se permiten fechas pasadas al crear. La capacidad debe ser mayor a 0. Solo tienen estado: `draft`, `published`, `cancelled` o `finished`.
+
+**Tickets:** La inscripción valida que el evento exista y esté publicado. El cupo se resta contando solo los tickets en estado `active` (si alguien cancela, el cupo se libera).
+
+**Notificaciones:** Se envía un correo confirmando la reserva y generando un código único de ticket.
+
+
+
+## Endpoints Principales y Uso
+
+### Sesiones (/api/sessions)
+* `POST /register`: Registro de usuario.
+* `POST /login`: Valida credenciales y crea una cookie HTTP Only con JWT.
+* `GET /current`: Devuelve datos del usuario autenticado.
+* `POST /logout`: Elimina la cookie de sesión.
+
+### Eventos (/api/events)
+* `GET /`: Lista de eventos. Soporta filtros y ordenamientos por parámetros (ej. `?status=published&category=comedia&sort=date`).
+* `POST /`: Creación de evento (solo usuarios con rol `organizer` o `admin`).
+
+### Tickets (/api/tickets & /api/events/:eid/tickets)
+* `POST /api/events/:eid/tickets`: Inscripción para un evento.
+* `GET /api/tickets/my-tickets`: Devuelve los tickets del usuario logueado con los datos del evento integrado.
+* `PATCH /api/tickets/:tid/cancel`: Cambia el estado del ticket a `cancelled` liberando el cupo.
+
+
+
+
+### Para probar
+
+Para probar usando Postman
+
+#### Caso 1:
+   Intentar crear un evento con rol de usuario común (Ana)
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/events
+    Body (json)
+            {
+                "first_name": "Ana",
+                "last_name": "Pérez",
+                "email": "ana@mail.com",
+                "password": "Secreta123"
+            }
+
+    Respuesta esperada:
+
+    codigo 403
+    {
+        "status": "error",
+        "message": "No tiene permisos para realizar esta acción"
+    }
+
+
+#### Caso 2:
+   Intentar crear un evento con rol de usuario organizer (Jose), para una fecha pasada o capacidad cero (Jose)
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/events
+    Body (json)
+    {
+        "title": "Obra de prueba",
+        "description": "Caso para probar validaciones",
+        "category": "Drama",
+        "date": "2023-01-01T20:00:00.000Z", 
+        "location": "Teatro Test",
+        "capacity": 0, 
+        "price": -5000 
+    }
+    Respuesta esperada:
+
+    codigo 400
+    {
+        "status": "error",
+        "message": "No se puede crear un evento con fecha pasada"
+    }
+
+
+
+#### Caso 3:
+   Intentar modificar una obra del usuario mismo organizer (Jose)
+
+    Metodo:  PUT
+    URL:     http://localhost:3000/api/events/6a6f9bbbcdedc19b07ba92bd 
+    Body (json)
+    {
+        "price": 14000,
+        "capacity": 160
+    }
+
+    Respuesta esperada:
+
+    codigo 200
+    {
+        "status": "success",
+        "payload": {
+            "_id": "6a6f9bbbcdedc19b07ba92bd",
+            "title": "La mala clase",
+            "descripcion": "Ficción sobre un grupo de escolares y su profesora momentos antes de la licenciatura.",
+            "category": "Drama / Contemporánea",
+            "date": "2026-09-01T19:30:00.000Z",
+            "location": "Teatro UC, Jorge Washington 26, Ñuñoa",
+            "capacity": 160,
+            "price": 14000,
+            "status": "published",
+            "organizer": "6a6eba9efd9940335d653bcc",
+            "__v": 0,
+            "updatedAt": "2026-08-02T22:40:53.309Z"
+        }
+    }
+
+#### Caso 5:
+   Con usuario admin (Marcelo) modifica obra de otro organizador
+
+    Metodo:  PUT
+    URL:     http://localhost:3000/api/events/6a6f9cb6cdedc19b07ba92bf 
+    Body (json)
+    {
+        "price": 25000,
+        "description": "Adaptación basada en la novela de Hernán Rivera Letelier (Edición Especial)."
+    }
+    Respuesta esperada:
+
+    codigo 200
+    {
+        "status": "success",
+        "payload": {
+            "_id": "6a6f9cb6cdedc19b07ba92bf",
+            "title": "La contadora de películas",
+            "descripcion": "Adaptación basada en la novela de Hernán Rivera Letelier.",
+            "category": "Drama / Nacional",
+            "date": "2026-09-02T20:00:00.000Z",
+            "location": "Teatro San Ginés, Mallinkrodt 112, Providencia (Barrio Bellavista)",
+            "capacity": 100,
+            "price": 25000,
+            "status": "published",
+            "organizer": "6a6e5b2e480565606a0df6ac",
+            "__v": 0,
+            "updatedAt": "2026-08-02T22:45:56.925Z"
+        }
+    }
+
+
+#### Caso 6:
+   Con usuario organizer Patricio, se cancela su obra "Romeo y Julieta"
+
+    Metodo:  PATCH
+    URL:     http://localhost:3000/api/events/6a6f9d0bcdedc19b07ba92c0/status 
+ 
+     Respuesta esperada:
+    {
+        "status": "success",
+        "payload": {
+            "_id": "6a6f9d0bcdedc19b07ba92c0",
+            "title": "Romeo y Julieta",
+            "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+            "category": "Ópera",
+            "date": "2026-08-01T20:00:00.000Z",
+            "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
+            "capacity": 100,
+            "price": 20000,
+            "status": "cancelled",
+            "organizer": "6a6e5b2e480565606a0df6ac",
+            "__v": 0,
+            "updatedAt": "2026-08-02T22:54:29.914Z"
+        }
+    }
+
+
+#### Caso 7:
+   Con usuario organizer Patricio, se intenta modificar su obra "Romeo y Julieta"
+
+    Metodo:  PUT
+    URL:     http://localhost:3000/api/events/6a6f9d0bcdedc19b07ba92c0 
+    Body (json)
+    {
+        "capacity": 200,
+        "price": 18000
+    }
+    Respuesta esperada:
+
+    codigo 200
+    {
+        "status": "error",
+        "message": "No se pueden modificar eventos cancelados"
+    }
+
+
+#### Caso 8:
+   Listar obras con filtros, paginación y orden por fecha
+
+    Metodo:  GET
+    URL:     http://localhost:3000/api/events?status=published&category=Drama / Contemporánea&page=1&limit=2&sort=date 
+
+
+    Respuesta esperada:
+
+    codigo 200
+    {
+        "status": "success",
+        "data": [
+            {
+                "_id": "6a6f9bbbcdedc19b07ba92bd",
+                "title": "La mala clase",
+                "descripcion": "Ficción sobre un grupo de escolares y su profesora momentos antes de la licenciatura.",
+                "category": "Drama / Contemporánea",
+                "date": "2026-09-01T19:30:00.000Z",
+                "location": "Teatro UC, Jorge Washington 26, Ñuñoa",
+                "capacity": 160,
+                "price": 14000,
+                "status": "published",
+                "organizer": "6a6eba9efd9940335d653bcc",
+                "__v": 0,
+                "updatedAt": "2026-08-02T22:40:53.309Z"
+            }
+        ],
+        "page": 1,
+        "limit": 2,
+        "total": 1,
+        "totalPages": 1
+    }
+
+
+#### Caso 9:
+   Consultar evento que no existe
+
+    Metodo:  GET
+    URL:     http://localhost:3000/api/events/6a6f9d0bcdedc19b00000000 
+
+
+    Respuesta esperada:
+
+    codigo 200
+    {
+        "status": "error",
+        "message": "Evento no encontrado"
+    }
+
+
+
+#### Caso 10:
+   conectado con usuario con rol user (ana).  Inscripción a un evento
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/events/6a6f9bbbcdedc19b07ba92bd/tickets 
+    Body (json)
+    {
+        "quantity": 2
+    }
+
+    Respuesta esperada:
+
+    codigo 201
+    {
+        "status": "success",
+        "payload": {
+            "user": "6a6c251b96644cca13e6e708",
+            "event": "6a6f9bbbcdedc19b07ba92bd",
+            "status": "confirmed",
+            "quantity": 2,
+            "reservationCode": "7391E1AA",
+            "cancelledAt": null,
+            "_id": "6a6fce56b50624db7845fb90",
+            "createdAt": "2026-08-02T23:10:14.983Z",
+            "updatedAt": "2026-08-02T23:10:14.983Z",
+            "__v": 0
+        }
+    }
+
+
+
+#### Caso 11:
+   si mismo usuario de caso 10 lanza una nueva inscripcion
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/events/6a6f9bbbcdedc19b07ba92bd/tickets 
+    Body (json)
+    {
+        "quantity": 1
+    }
+
+    Respuesta esperada:
+
+    codigo 409
+    {
+        "status": "error",
+        "message": "Ya tienes una inscripción activa para este evento"
+    }
