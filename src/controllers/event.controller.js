@@ -11,8 +11,8 @@ export async function getAllEvent(req, res, next){
 
 export async function createEvent(req, res) {
     try {
-        const {name, date, place, price, capacity} = req.body;
-        const eventData = { name, date, place, price, capacity, organizer: req.user.id };
+        const { title, descripcion, category, date, location, capacity, price, status } = req.body;
+        const eventData = { title, descripcion, category, date, location, capacity, price, status, organizer: req.user.id };
         const newEvent = await eventModel.create(eventData);
         res.status(201).json({ status: 'success', payload: newEvent });
     } catch (error) {

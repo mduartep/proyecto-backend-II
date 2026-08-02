@@ -21,7 +21,7 @@ const eventSchema = new Schema(
             type: Date,
             required: true
         },
-        locacion: {
+        location: {
             type: String,
             required: true,
             trim: true
