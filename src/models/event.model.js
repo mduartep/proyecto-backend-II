@@ -2,7 +2,17 @@ import {Schema, model} from "mongoose"
 
 const eventSchema = new Schema(
     {
-        name: {
+        title: {
+            type: String,
+            required: true,
+            trim: true
+        },
+        descripcion: {
+            type: String,
+            required: true,
+            trim: true
+        },
+        category: {
             type: String,
             required: true,
             trim: true
@@ -11,29 +21,30 @@ const eventSchema = new Schema(
             type: Date,
             required: true
         },
-        place: {
+        locacion: {
             type: String,
             required: true,
             trim: true
+        },
+        capacity: {
+            type: Number,
+            required: true,
+            min: 1
         },
         price: {
             type: Number,
             required: true,
             min: 0
         },
-        capacity: {
-            type: Number,
-            required: true,
-            min: 0
+        status: {
+            type: String,
+            enum: ['draft', 'published', 'cancelled', 'finished'],
+            default: 'draft'
         },
         organizer: {
             type: Schema.Types.ObjectId,
             ref: 'User',
             required: true
-        },
-        status: {
-            type: Boolean,
-            default: true
         }
     }
 );
