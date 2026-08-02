@@ -573,3 +573,303 @@ Se edita base datos para 3 usuarios (uno como admin y dos como organizer)
             "__v": 0
         }
     }
+
+
+
+
+## Entrega 6
+
+En pre-entrega 6 se trabaja para traspasar la logica de negocio a los servicios
+Se agrega DAO para las operaciones con la base datos 
+
+
+
+### Estructura de carpetas
+
+A continuación se detalla la arquitectura de directorios:
+
+```text
+src/
+├── app.js               # Punto de entrada y configuración/arranque del servidor
+├── config/              # Configuraciones globales (base de datos, variables de entorno)
+├── controllers/         # Controladores (manejo de peticiones HTTP y respuestas)
+├── dao/                 # Data Access Object (operaciones directas con la base de datos)
+├── dto/                 # Data Transfer Object (estructuras para entregas)
+├── middlewares/         # Middlewares (autenticación, validación, manejo de errores)
+├── models/              # Modelos y esquemas de datos (Mongoose)
+├── repositories/        # Patrón Repository (capa de abstracción sobre el acceso a datos)
+├── routes/              # Definición de rutas y endpoints de la API
+├── services/            # Lógica y reglas de negocio
+└── utils/               # Funciones auxiliares y utilidades generales
+```
+
+## Endpoints Principales y Filtros de Búsqueda
+
+### Autenticación (/api/sessions)
+* `POST /register`: Registro de usuario (Hashea contraseña con bcrypt).
+* `POST /login`: Inicio de sesión (Devuelve JWT en cookie).
+* `GET /current`: Devuelve los datos del usuario logueado actualmente.
+* `POST /logout`: Cierra la sesión (elimina la cookie).
+
+### Eventos (/api/events)
+* `GET /`: Listado público de obras de teatro.
+* `GET /:id`: Detalle de una obra.
+* `POST /`: Creación de obra (Requiere rol `organizer` o `admin`).
+* `PUT /:id`: Modificación de obra (Solo creador o `admin`).
+* `PATCH /:id/status`: Cancelación de obra (Solo creador o `admin`).
+
+**Filtros, Paginación y Ordenamiento:**
+El endpoint `GET /api/events` permite consultas a través de *query params* . El listado de respuesta incluye meta-datos de paginación (`data`, `page`, `limit`, `total`, `totalPages`).
+* **Filtros soportados:** `status`, `category`, `location`, `dateFrom`, `dateTo` .
+* **Paginación:** `page`, `limit`.
+* **Ordenamiento:** `sort` (ej. `sort=date`).
+
+**Ejemplo de uso de filtros:**
+
+`GET /api/events?status=published&category=comedia&page=1&limit=5&sort=date`
+
+
+
+### Para probar
+
+base datos de usuarios
+
+    id: 6a6c251b96644cca13e6e708
+    first_name: "Ana"
+    last_name: "Pérez"
+    email: "ana@mail.com"
+    role: "user"
+
+    id: 6a6e5476f533df3beb8d7c31
+    first_name: "Marcelo"
+    last_name: "Duarte"
+    email: "marcelo@mail.com"
+    role: "admin"
+
+    id: 6a6e5b2e480565606a0df6ac
+    first_name: "Patricio"
+    last_name: "Pino"
+    email: "patricio@mail.com"
+    role: "organizer"
+
+    _id: 6a6eba9efd9940335d653bcc
+    first_name: "Jose"
+    last_name: "Duarte"
+    email: "jose@mail.com"
+    role: "organizer"
+
+#### Caso 1:
+    En postman sin haber hecho login
+
+    Metodo:  GET
+    URL:     http://localhost:3000/api/events
+
+    Respuesta esperada:
+    cotigo HTTP 200 OK
+
+    Respuesta esperada:   Todas las obras de Teatro
+    {
+        "status": "success",
+        "data": [
+            {
+                "_id": "6a6f9bbbcdedc19b07ba92bd",
+                "title": "La mala clase",
+                "descripcion": "Ficción sobre un grupo de escolares y su profesora momentos antes de la licenciatura.",
+                "category": "Drama / Contemporánea",
+                "date": "2026-09-01T19:30:00.000Z",
+                "location": "Teatro UC, Jorge Washington 26, Ñuñoa",
+                "capacity": 150,
+                "price": 12000,
+                "status": "published",
+                "organizer": "6a6eba9efd9940335d653bcc",
+                "__v": 0
+            },
+            {
+                "_id": "6a6f9c3bcdedc19b07ba92be",
+                "title": "Empieza con D",
+                "descripcion": "Montaje de temporada con funciones de jueves a sábado",
+                "category": "Comedia / Drama",
+                "date": "2026-09-05T20:00:00.000Z",
+                "location": "Teatro Mori Vitacura, Av. Vitacura 3401, Vitacura",
+                "capacity": 120,
+                "price": 15000,
+                "status": "published",
+                "organizer": "6a6eba9efd9940335d653bcc",
+                "__v": 0
+            },
+            {
+                "_id": "6a6f9cb6cdedc19b07ba92bf",
+                "title": "La contadora de películas",
+                "descripcion": "Adaptación basada en la novela de Hernán Rivera Letelier.",
+                "category": "Drama / Nacional",
+                "date": "2026-09-02T20:00:00.000Z",
+                "location": "Teatro San Ginés, Mallinkrodt 112, Providencia (Barrio Bellavista)",
+                "capacity": 100,
+                "price": 23000,
+                "status": "published",
+                "organizer": "6a6e5b2e480565606a0df6ac",
+                "__v": 0
+            },
+            {
+                "_id": "6a6f9d0bcdedc19b07ba92c0",
+                "title": "Romeo y Julieta",
+                "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+                "category": "Ópera",
+                "date": "2026-09-10T20:00:00.000Z",
+                "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
+                "capacity": 100,
+                "price": 20000,
+                "status": "published",
+                "organizer": "6a6e5b2e480565606a0df6ac",
+                "__v": 0
+            }
+        ],
+        "page": 1,
+        "limit": 10,
+        "total": 4,
+        "totalPages": 1
+    }
+
+#### Caso 2
+    En postman sin haber hecho login
+
+    Metodo:  GET
+    URL:     http://localhost:3000/api/events/6a6f9d0bcdedc19b07ba92c0
+
+    Respuesta esperada:
+    cotigo HTTP 200 OK
+
+    Respuesta esperada:   Solo una obra de teatro
+    {
+        "status": "success",
+        "payload": {
+            "_id": "6a6f9d0bcdedc19b07ba92c0",
+            "title": "Romeo y Julieta",
+            "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+            "category": "Ópera",
+            "date": "2026-09-10T20:00:00.000Z",
+            "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
+            "capacity": 100,
+            "price": 20000,
+            "status": "published",
+            "organizer": "6a6e5b2e480565606a0df6ac",
+            "__v": 0
+        }
+    }
+
+#### Caso 3
+    En postman sin haber hecho login
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/events
+
+    Respuesta esperada:
+    cotigo HTTP 401 Unauthorized
+
+    Respuesta esperada:
+        Unauthorized
+
+    No he logrado capturar un error personalizado
+
+
+
+#### Caso 4
+    En postman con login con usuario ana@mail.com (user)
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/events
+
+    Respuesta esperada:
+    cotigo HTTP 403
+
+    {
+        "status": "error",
+        "message": "No tiene permisos para realizar esta acción"
+    }
+
+#### Caso 5
+    En postman con login con usuario jose@mail.com (organizer) se modifica fecha del evento donde él NO es organizer
+
+    Metodo:  PUT
+    URL:     http://localhost:3000/api/events/6a6f9d0bcdedc19b07ba92c0
+    Body:
+    {
+        "title": "Romeo y Julieta",
+        "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+        "category": "Ópera",
+        "date": "2026-08-01T20:00:00.000Z",
+        "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
+        "capacity": 100,
+        "price": 20000,
+        "status": "published"
+    }
+
+    Respuesta esperada:
+    cotigo HTTP 403
+    Respuesta esperada:
+    {
+        "status": "error",
+        "message": "No tienes permiso para modificar eventos ajenos"
+    }
+
+#### Caso 6
+    En postman con login con usuario patricio@mail.com (organizer) se modifica fecha del evento donde él SI es organizer
+
+    Metodo:  PUT
+    URL:     http://localhost:3000/api/events/6a6f9d0bcdedc19b07ba92c0
+    Body:
+    {
+        "title": "Romeo y Julieta",
+        "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+        "category": "Ópera",
+        "date": "2026-08-01T20:00:00.000Z",
+        "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
+        "capacity": 100,
+        "price": 20000,
+        "status": "finished"
+    }
+
+    Respuesta esperada:
+    cotigo HTTP 200
+    Respuesta esperada:
+    {
+        "status": "success",
+        "payload": {
+            "_id": "6a6f9d0bcdedc19b07ba92c0",
+            "title": "Romeo y Julieta",
+            "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+            "category": "Ópera",
+            "date": "2026-08-01T20:00:00.000Z",
+            "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
+            "capacity": 100,
+            "price": 20000,
+            "status": "cancelled",
+            "organizer": "6a6e5b2e480565606a0df6ac",
+            "__v": 0
+        }
+    }
+
+
+    Si se intenta modificar nuevamente
+
+
+    Metodo:  PUT
+    URL:     http://localhost:3000/api/events/6a6f9d0bcdedc19b07ba92c0
+    Body:
+    {
+        "title": "Romeo y Julieta",
+        "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+        "category": "Ópera",
+        "date": "2026-08-01T20:00:00.000Z",
+        "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
+        "capacity": 100,
+        "price": 20000,
+        "status": "cancelled"
+    }
+
+    Respuesta esperada:
+    cotigo HTTP 400
+    {
+        "status": "error",
+        "message": "No se pueden modificar eventos cancelados"
+    }
