@@ -1,13 +1,29 @@
-import { ticketDAO } from '../dao/ticket.dao.js';
+import { TicketDAO } from '../dao/ticket.dao.js';
 
-const objTicketDAO = new ticketDAO();
+const ticketDAO = new TicketDAO();
 
-export class ticketRepository {
-    async createTicket(data) { return await objTicketDAO.create(data); }
-    async getTicketById(id) { return await objTicketDAO.findById(id); }
-    async getTicketsByUser(userId) { return await objTicketDAO.findByUser(userId); }
-    async getTicketsByEvent(eventId) { return await objTicketDAO.findByEvent(eventId); }
-    async getActiveTicket(userId, eventId) { return await objTicketDAO.findActiveByUserAndEvent(userId, eventId); }
-    async getReservedQuantity(eventId) { return await objTicketDAO.getReservedQuantityByEvent(eventId); }
-    async updateTicket(id, data) { return await objTicketDAO.update(id, data); }
+export class TicketRepository {
+    async createTicket(data) {
+        return await ticketDAO.create(data);
+    }
+
+    async getTicketById(id) {
+        return await ticketDAO.findById(id);
+    }
+
+    async getTicketsByUser(userId) {
+        return await ticketDAO.findByUser(userId);
+    }
+
+    async getActiveTicket(userId, eventId) {
+        return await ticketDAO.findActiveByUserAndEvent(userId, eventId);
+    }
+
+    async getReservedQuantity(eventId) {
+        return await ticketDAO.getReservedQuantityByEvent(eventId);
+    }
+
+    async updateTicket(id, data) {
+        return await ticketDAO.update(id, data);
+    }
 }
