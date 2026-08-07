@@ -7,7 +7,7 @@ const eventSchema = new Schema(
             required: true,
             trim: true
         },
-        descripcion: {
+        description: {
             type: String,
             required: true,
             trim: true
@@ -43,7 +43,7 @@ const eventSchema = new Schema(
         },
         organizer: {
             type: Schema.Types.ObjectId,
-            ref: 'User',
+            ref: 'user',
             required: true
         }
     }, 

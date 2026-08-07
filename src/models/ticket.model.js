@@ -3,12 +3,12 @@ import { Schema, Types, model} from "mongoose"
 const ticketSchema = new Schema({
         user: { 
             type: Schema.Types.ObjectId, 
-            ref: 'User', 
+            ref: 'user', 
             required: true 
         },
         event: { 
             type: Schema.Types.ObjectId, 
-            ref: 'Event', 
+            ref: 'event', 
             required: true 
         },
         status: { 
