@@ -24,7 +24,6 @@ export class TicketDAO {
             { $group: { _id: '$event', totalReserved: { $sum: '$quantity' } } }
         ]);
         const suma = result.length > 0 ? result[0].totalReserved : 0;
-        console.log('Total reserved tickets for event', eventId, ':', result, suma);
         return suma;
     }
 
