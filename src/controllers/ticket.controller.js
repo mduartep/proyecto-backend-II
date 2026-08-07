@@ -16,7 +16,7 @@ export const createTicket = async (req, res, next) => {
 export const getMyTickets = async (req, res, next) => {
     try {
         const rawTicket = await ticketService.getMyTickets(req.user);
-        const payload = rawTickets.map(t => new TicketResponseDTO(rawTicket));
+        const payload = rawTicket.map(t => new TicketResponseDTO(rawTicket));
         res.status(200).json({ status: 'success', payload });
      } 
      catch (err) { next(err); }
