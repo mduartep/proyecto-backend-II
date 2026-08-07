@@ -1,53 +1,53 @@
-import { eventService } from '../services/event.service.js';
+import { EventService } from '../services/event.service.js';
+import { EventResponseDTO } from '../dto/event.dto.js';
 
-const objEventService = new eventService();
+const eventService = new EventService();
 
-export const getEvents = async (req, res) => {
+export const getEvents = async (req, res, next) => {
     try {
-        const result = await objEventService.getEvents(req.query);
-        res.status(200).json({ status: 'success', ...result });
-    } catch (error) {
-        res.status(500).json({ status: 'error', message: error.message });
-    }
+        const { data, total } = await eventService.getEvents(req.query);
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 10;
+        res.status(200).json({
+            status: 'success',
+            data: data.map(e => new EventResponseDTO(e)),
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit)
+        });
+    } catch (err) { next(err); }
 };
 
-export const getEventById = async (req, res) => {
+export const getEventById = async (req, res, next) => {
     try {
-        const event = await objEventService.getEventById(req.params.id);
-        res.status(200).json({ status: 'success', payload: event });
-    } catch (error) {
-        const [code, msg] = error.message.split('|');
-        res.status(code ? parseInt(code) : 500).json({ status: 'error', message: msg || error.message });
-    }
+        const event = await eventService.getEventById(req.params.id);
+        const payload = new EventResponseDTO(event);
+        res.status(200).json({ status: 'success', payload: payload });
+     } catch (err) { next(err); }
 };
 
-export const createEvent = async (req, res) => {
+export const createEvent = async (req, res, next) => {
     try {
-        const newEvent = await objEventService.createEvent(req.body, req.user);
-        res.status(201).json({ status: 'success', payload: newEvent });
-    } catch (error) {
-        const [code, msg] = error.message.split('|');
-        res.status(code ? parseInt(code) : 500).json({ status: 'error', message: msg || error.message });
-    }
+        const newEvent = await eventService.createEvent(req.body, req.user);
+        const payload = new EventResponseDTO(newEvent);
+        res.status(201).json({ status: 'success', payload: payload });
+    } catch (err) { next(err); }
 };
 
-export const updateEvent = async (req, res) => {
+export const updateEvent = async (req, res, next) => {
     try {
-        const updatedEvent = await objEventService.updateEvent(req.params.id, req.body, req.user);
-        res.status(200).json({ status: 'success', payload: updatedEvent });
-    } catch (error) {
-        const [code, msg] = error.message.split('|');
-        res.status(code ? parseInt(code) : 500).json({ status: 'error', message: msg || error.message });
-    }
+        const updatedEvent = await eventService.updateEvent(req.params.id, req.body, req.user);
+        const payload = new EventResponseDTO(updatedEvent);
+        res.status(200).json({ status: 'success', payload: payload });
+    } catch (err) { next(err); }
 };
 
-export const cancelEvent = async (req, res) => {
+export const cancelEvent = async (req, res, next) => {
     try {
         // Ejecutamos la acción de cancelar
-        const cancelledEvent = await objEventService.cancelEvent(req.params.id, req.user);
-        res.status(200).json({ status: 'success', payload: cancelledEvent });
-    } catch (error) {
-        const [code, msg] = error.message.split('|');
-        res.status(code ? parseInt(code) : 500).json({ status: 'error', message: msg || error.message });
-    }
+        const cancelledEvent = await eventService.cancelEvent(req.params.id, req.user);
+        const payload = new EventResponseDTO(cancelledEvent);
+        res.status(200).json({ status: 'success', payload: payload });
+    } catch (err) { next(err); }
 };

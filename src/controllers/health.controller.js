@@ -1,6 +1,6 @@
 
 
-export async function getHealth(req, res){
+export async function health(req, res){
     try{
         res.status(201).json( { status: "success", 
                                 message: "Servicio respondiendo correctamente"
