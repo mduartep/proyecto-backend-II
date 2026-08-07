@@ -674,7 +674,7 @@ base datos de usuarios
             {
                 "_id": "6a6f9bbbcdedc19b07ba92bd",
                 "title": "La mala clase",
-                "descripcion": "Ficción sobre un grupo de escolares y su profesora momentos antes de la licenciatura.",
+                "description": "Ficción sobre un grupo de escolares y su profesora momentos antes de la licenciatura.",
                 "category": "Drama / Contemporánea",
                 "date": "2026-09-01T19:30:00.000Z",
                 "location": "Teatro UC, Jorge Washington 26, Ñuñoa",
@@ -687,7 +687,7 @@ base datos de usuarios
             {
                 "_id": "6a6f9c3bcdedc19b07ba92be",
                 "title": "Empieza con D",
-                "descripcion": "Montaje de temporada con funciones de jueves a sábado",
+                "description": "Montaje de temporada con funciones de jueves a sábado",
                 "category": "Comedia / Drama",
                 "date": "2026-09-05T20:00:00.000Z",
                 "location": "Teatro Mori Vitacura, Av. Vitacura 3401, Vitacura",
@@ -700,7 +700,7 @@ base datos de usuarios
             {
                 "_id": "6a6f9cb6cdedc19b07ba92bf",
                 "title": "La contadora de películas",
-                "descripcion": "Adaptación basada en la novela de Hernán Rivera Letelier.",
+                "description": "Adaptación basada en la novela de Hernán Rivera Letelier.",
                 "category": "Drama / Nacional",
                 "date": "2026-09-02T20:00:00.000Z",
                 "location": "Teatro San Ginés, Mallinkrodt 112, Providencia (Barrio Bellavista)",
@@ -713,7 +713,7 @@ base datos de usuarios
             {
                 "_id": "6a6f9d0bcdedc19b07ba92c0",
                 "title": "Romeo y Julieta",
-                "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+                "description": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
                 "category": "Ópera",
                 "date": "2026-09-10T20:00:00.000Z",
                 "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
@@ -745,7 +745,7 @@ base datos de usuarios
         "payload": {
             "_id": "6a6f9d0bcdedc19b07ba92c0",
             "title": "Romeo y Julieta",
-            "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+            "description": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
             "category": "Ópera",
             "date": "2026-09-10T20:00:00.000Z",
             "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
@@ -795,7 +795,7 @@ base datos de usuarios
     Body:
     {
         "title": "Romeo y Julieta",
-        "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+        "description": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
         "category": "Ópera",
         "date": "2026-08-01T20:00:00.000Z",
         "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
@@ -820,7 +820,7 @@ base datos de usuarios
     Body:
     {
         "title": "Romeo y Julieta",
-        "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+        "description": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
         "category": "Ópera",
         "date": "2026-08-01T20:00:00.000Z",
         "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
@@ -837,7 +837,7 @@ base datos de usuarios
         "payload": {
             "_id": "6a6f9d0bcdedc19b07ba92c0",
             "title": "Romeo y Julieta",
-            "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+            "description": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
             "category": "Ópera",
             "date": "2026-08-01T20:00:00.000Z",
             "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
@@ -858,7 +858,7 @@ base datos de usuarios
     Body:
     {
         "title": "Romeo y Julieta",
-        "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+        "description": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
         "category": "Ópera",
         "date": "2026-08-01T20:00:00.000Z",
         "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
@@ -1015,7 +1015,7 @@ Para probar usando Postman
         "payload": {
             "_id": "6a6f9bbbcdedc19b07ba92bd",
             "title": "La mala clase",
-            "descripcion": "Ficción sobre un grupo de escolares y su profesora momentos antes de la licenciatura.",
+            "description": "Ficción sobre un grupo de escolares y su profesora momentos antes de la licenciatura.",
             "category": "Drama / Contemporánea",
             "date": "2026-09-01T19:30:00.000Z",
             "location": "Teatro UC, Jorge Washington 26, Ñuñoa",
@@ -1046,7 +1046,7 @@ Para probar usando Postman
         "payload": {
             "_id": "6a6f9cb6cdedc19b07ba92bf",
             "title": "La contadora de películas",
-            "descripcion": "Adaptación basada en la novela de Hernán Rivera Letelier.",
+            "description": "Adaptación basada en la novela de Hernán Rivera Letelier.",
             "category": "Drama / Nacional",
             "date": "2026-09-02T20:00:00.000Z",
             "location": "Teatro San Ginés, Mallinkrodt 112, Providencia (Barrio Bellavista)",
@@ -1072,7 +1072,7 @@ Para probar usando Postman
         "payload": {
             "_id": "6a6f9d0bcdedc19b07ba92c0",
             "title": "Romeo y Julieta",
-            "descripcion": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
+            "description": "Clásico de la lírica mundial basado en la tragedia de Shakespeare.",
             "category": "Ópera",
             "date": "2026-08-01T20:00:00.000Z",
             "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
@@ -1121,7 +1121,7 @@ Para probar usando Postman
             {
                 "_id": "6a6f9bbbcdedc19b07ba92bd",
                 "title": "La mala clase",
-                "descripcion": "Ficción sobre un grupo de escolares y su profesora momentos antes de la licenciatura.",
+                "description": "Ficción sobre un grupo de escolares y su profesora momentos antes de la licenciatura.",
                 "category": "Drama / Contemporánea",
                 "date": "2026-09-01T19:30:00.000Z",
                 "location": "Teatro UC, Jorge Washington 26, Ñuñoa",
@@ -1205,3 +1205,672 @@ Para probar usando Postman
         "status": "error",
         "message": "Ya tienes una inscripción activa para este evento"
     }
+
+
+
+
+
+
+
+## Entrega 8
+
+En pre-entrega 8 se mantiene la estructura de carpetas.   
+Se agrega modelo de Categorías ytambien todas sus componentes asociadas (DAO, repository, DTO, service, controller, ruta)
+Se retocan componentes de usuario y de sesion, para separar componentes en sus diferentes capas
+Se retocan varias componentes DAO, Repository y DTO para corregir la nomenclatura de nombre de clases (capitalizada)
+Se corrige ruta de salud para adecuarla al manejo de capas.
+
+
+
+### Matriz de Permisos (Roles)
+
+| Acción | User | Organizer | Admin |
+| ------ | ------ | ------ | ------ |
+| Ver eventos publicados | Si | Si | Si |
+| Crear eventos |   | Si | Si |
+| Modificar/cancelar eventos **propios** |   | Si | Si |
+| Modificar/cancelar **cualquier** evento |   |   | Si |
+| Cancelar **ticket propio** | Si | Si | Si |
+
+
+
+##  Reglas de Negocio Clave
+**Eventos:** No se permiten fechas pasadas al crear. La capacidad debe ser mayor a 0. Solo tienen estado: `draft`, `published`, `cancelled` o `finished`.
+
+**Tickets:** La inscripción valida que el evento exista y esté publicado. El cupo se resta contando solo los tickets en estado `active` (si alguien cancela, el cupo se libera).
+
+**Notificaciones:** Se envía un correo confirmando la reserva y generando un código único de ticket.
+
+
+
+## Endpoints Principales y Uso
+
+### Sesiones (/api/sessions)
+* `POST /register`: Registro de usuario.
+* `POST /login`: Valida credenciales y crea una cookie HTTP Only con JWT.
+* `GET /current`: Devuelve datos del usuario autenticado.
+* `POST /logout`: Elimina la cookie de sesión.
+
+### Eventos (/api/events)
+* `GET /`: Lista de eventos. Soporta filtros y ordenamientos por parámetros (ej. `?status=published&category=comedia&sort=date`).
+* `POST /`: Creación de evento (solo usuarios con rol `organizer` o `admin`).
+
+### Tickets (/api/tickets & /api/events/:eid/tickets)
+* `POST /api/events/:eid/tickets`: Inscripción para un evento.
+* `GET /api/tickets/my-tickets`: Devuelve los tickets del usuario logueado con los datos del evento integrado.
+* `PATCH /api/tickets/:tid/cancel`: Cambia el estado del ticket a `cancelled` liberando el cupo.
+
+
+
+
+### Para probar
+
+Para probar usando Postman
+
+#### Caso 1:
+   Crear Categorías sin estar logueado
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/categories
+    Body (json)
+    {
+        "name": "Drama / Contemporánea",
+        "description": "Obras de teatro con problemas de la vida de nuestra época"
+    }
+
+    Respuesta esperada:   codigo 401 Unauthorized   (OK porque solo puede hacerlo un admini)
+
+
+    luego, loguearse con usuario administrador   y  probar con mismo caso
+
+    Respuesta esperada:
+
+
+
+
+## Entrega 8
+
+En pre-entrega 8 se mantiene la estructura de carpetas
+Separar la logica de negocio y el acceso de la base de datos usando las capas DAO, Repository y DTO.   
+Se incorpora modelo de Categorias y todas sus capas asociadas
+La idea es aislar completamente estas capas pensando incluso en que podríamos cambiar MongoDB por alguna otra base datos
+Se corrigen todas las rutas para estructurar las componentes en las diferentes capas.  
+Se aprovecha de normalizar nombres de clases y componentes.
+
+
+### Tecnologías utilizadas (completa)
+- Node.js
+- Express.js
+- MongoDB & Mongoose
+- Dotenv (Manejo de variables de entorno)
+- Bcrypt
+- jsonwebtoken (JWT)
+- cookie-parser
+- passport
+- passport-local
+- passport-jwt
+- nodemailer
+
+
+```text
+src/
+├── app.js                      # Punto de entrada y configuración/arranque del servidor
+├── config/                     # Configuraciones globales (base de datos, variables de entorno)
+│   ├── database.js             # Conexión a MongoDB Atlas
+│   ├── mailer.config.js        # Transporter de Nodemailer
+│   └── passport.config.js      # Estrategias centralizadas de Passport
+├── controllers/                # Controladores (manejo de peticiones HTTP y respuestas)
+│   ├── sessions.controller.js  # Controlador de sesiones
+│   ├── events.controller.js    # Controlador de eventos
+│   ├── tickets.controller.js   # Controlador de tickets
+│   └── category.controller.js  # Controlador de categorias
+├── dao/                        # Data Access Object (operaciones directas con la base de datos)
+│   ├── user.dao.js             # DAO de usuarios
+│   ├── event.dao.js            # DAO de eventos
+│   ├── ticket.dao.js           # DAO de tickets
+│   └── category.dao.js         # DAO de categorias
+├── dto/                        # Data Transfer Object (estructuras para entregas)
+│   ├── user.dto.js             # DTO de usuarios
+│   ├── event.dto.js            # DTO de eventos
+│   ├── ticket.dto.js           # DTO de tickets
+│   └── category.dto.js         # DTO de categorias
+├── middlewares/                # Middlewares (autenticación, validación, manejo de errores)
+│   ├── auth.middleware.js      # middleware para validar autenticacion
+│   ├── authorize.middleware.js # middleware de autorización de roles
+│   └── error.middleware.js     # middleware para el manejo de errores
+├── models/                     # Modelos y esquemas de datos (Mongoose)
+│   ├── user.model.js           # Modelo de usuarios
+│   ├── event.model.js          # Modelo de eventos
+│   ├── ticket.model.js         # Modelo de tickets
+│   └── category.model.js       # Modelo de categorias
+├── repositories/               # Patrón Repository (capa de abstracción sobre el acceso a datos)
+│   ├── user.repository.js      # Repositorio de usuarios
+│   ├── event.repository.js     # Repositorio de eventos
+│   ├── ticket.repository.js    # Repositorio de tickets
+│   └── category.repository.js  # Repositorio de categorias
+├── routes/                     # Definición de rutas y endpoints de la API
+│   ├── sessions.router.js      # ruta de sesiones
+│   ├── events.router.js        # ruta de eventos
+│   ├── tickets.router.js       # ruta de tickets
+│   └── category.router.js      # ruta de categorias
+├── services/                   # Lógica y reglas de negocio
+│   ├── session.service.js      # servicio (capa de negocios) de sesiones de usuarios
+│   ├── event.service.js        # servicio (capa de negocios) de sesiones de eventos
+│   ├── ticket.service.js       # servicio (capa de negocios) de sesiones de tickets
+│   └── category.service.js     # servicio (capa de negocios) de sesiones de categorias
+└── utils/                      # Funciones auxiliares y utilidades generales
+│   ├── hash.js                 # utilitario para hash
+│   ├── jwt.js                  # utilitario para manejo de tokens
+│   ├── utils.js                # funciones generales
+```
+
+
+
+### Matriz de Permisos (Roles)
+
+
+| Acción | User | Organizer | Admin |
+| ------ | ------ | ------ | ------ |
+| Ver Salud de la API | Si | Si | Si |
+| Registrar Usuario | Si | Si | Si |
+| Registrar Usuario | Si | Si | Si |
+| Registrar Usuario | Si | Si | Si |
+| Registrar Usuario | Si | Si | Si |
+| Ver Salud de la API | Si | Si | Si |
+| Registrar Usuario | Si | Si | Si |
+| Login/logout | Si | Si | Si |
+| Ver usuario conectado "current" | Si | Si | Si |
+| Ver categorias | Si | Si | Si |
+| Crear categorias |   |   | Si |
+| Modificar categorias |   |   | Si |
+| Ver eventos publicados | Si | Si | Si |
+| Ver evento especifico | Si | Si | Si |
+| Comprar ticket a un evento | Si | Si | Si |
+| Crear eventos |   | Si | Si |
+| Modificar/cancelar eventos **propios** |   | Si | Si |
+| Modificar/cancelar **cualquier** evento |   |   | Si |
+| Ver tickets de un evento |   | Si | Si |
+| Ver ticket propio | Si | Si | Si |
+| Cancelar ticket | Si | Si | Si |
+
+
+
+##  Reglas de Negocio Clave
+
+**Eventos:** No se permiten fechas pasadas al crear. La capacidad debe ser mayor a 0. Solo tienen estado: `draft`, `published`, `cancelled` o `finished`.
+
+**Tickets:** La inscripción valida que el evento exista y esté publicado. El cupo se resta contando solo los tickets en estado `active` (si alguien cancela, el cupo se libera).
+
+**Notificaciones:** Se envía un correo confirmando la reserva y generando un código único de ticket.
+
+
+
+## Endpoints Principales y Uso
+
+### Salud (/api/health)
+* `GET /api/health`: Estado de salud de la API.
+
+### Sesiones (/api/sessions)
+* `POST /api/sessions/register`: Registro de usuario.
+* `POST /api/sessions/login`: Valida credenciales y crea una cookie HTTP Only con JWT.
+* `GET /api/sessions/current`: Devuelve datos del usuario autenticado.
+* `POST /api/sessions/logout`: Elimina la cookie de sesión.
+
+### Eventos (/api/events)
+* `POST /api/events`: Creación de evento (solo usuarios con rol `organizer` o `admin`).
+* `PUT /api/events/:id`: Modificación de evento (solo usuarios con rol `organizer` o `admin`).
+* `PATCH /api/events/:id/status`: Cancelación de evento (solo usuarios con rol `organizer` o `admin`).
+* `GET /api/events`: Lista de eventos. Soporta filtros y ordenamientos por parámetros (ej. `?status=published&category=musical&sort=date`).
+* `GET /api/events/:id`: Ver un evento específico
+* `POST /api/events/:eid/tickets`: Compra de tickets para un evento
+
+### Tickets (/api/tickets & /api/events/:eid/tickets)
+* `POST /api/tickets/:eid/tickets`: Compra de tickets para un evento
+* `GET /api/tickets/my-tickets`: Devuelve los tickets del usuario logueado con los datos del evento integrado.
+* `PATCH /api/tickets/:tid/cancel`: Cancelar compra de ticket. Cambia el estado del ticket a `cancelled` liberando el cupo.
+
+
+## Códigos de Estado aplicados
+
+* `200 OK`: Para lecturas, actualizaciones y eliminaciones lógicas exitosas
+* `201 Created`: Para registros, creaciones de eventos e inscripciones exitosas
+* `400 Bad Request`: Para validaciones de datos incorrectos de entrada (capacidad <= 0, precio negativo, fechas pasadas, etc.)
+* `401 Unauthorized`: Cuando el usuario no está autenticado (falta o invalidez de la cookie JWT)
+* `403 Forbidden`: Cuando el usuario está autenticado pero no tiene permisos para el rol o el recurso específico
+* `404 Not Found`: Para recursos inexistentes
+* `409 Conflict`: Para colisiones de datos únicas (mismo correo en registro o duplicidad activa en inscripciones de eventos)
+
+
+
+
+
+### Para probar
+
+Para probar usando Postman
+
+#### Caso 1:
+    Sin estar conectado, se intenta crear categoría
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/categories
+    Body (json)
+    {
+        "name": "Drama / Contemporánea",
+        "description": "Obras de teatro con problemas de la vida de nuestra época"
+    }
+
+    Respuesta esperada:  401 Unauthorized
+    {
+        "status": "error",
+        "message": "No autenticado"
+    }
+
+    Al conectarse con usuario con rol "user", se intenta crear categoría (usando misma ruta y body)
+
+    Respuesta esperada:  403 Forbidden
+    {
+        "status": "error",
+        "message": "No tiene permisos para realizar esta acción"
+    }
+
+
+    Al conectarse con usuario con rol "admin", se intenta crear categoría (usando misma ruta y body)
+
+    Respuesta esperada:  201 Created
+    {
+    "status": "success",
+    "payload": {
+        "id": "6a74ecb720cc7fd247dd9daf",
+        "name": "Drama / Contemporánea",
+        "description": "Obras de teatro con problemas de la vida de nuestra época"
+    }
+}
+
+
+#### Caso 2:
+    Con usuario con rol "admin" intentar crear categoria ya existente
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/categories
+    Body (json)
+    {
+        "name": "Drama / Contemporánea",
+        "description": "Intento de registro duplicado"
+    }
+
+    Respuesta esperada:  409 Conflict
+    {
+        "status": "error",
+        "message": "La categoría teatral ya se encuentra registrada"
+    }
+
+
+#### Caso 3:
+    Ver todas las categorias
+
+    Metodo:  GET
+    URL:     http://localhost:3000/api/categories
+
+    Respuesta esperada:  200 OK
+    {
+        "status": "success",
+        "payload": [
+            {
+                "id": "6a74ecb720cc7fd247dd9daf",
+                "name": "Drama / Contemporánea",
+                "description": "Obras de teatro con problemas de la vida de nuestra época"
+            },
+            {
+                "id": "6a752900fe87e1ba552b2b8c",
+                "name": "Comedia / Drama",
+                "description": "Obra que mezcla momentos divertidos, tristes o serios de la vida real"
+            },
+            {
+                "id": "6a75293efe87e1ba552b2b8d",
+                "name": "Drama / Nacional",
+                "description": "Obra con historias dramáticas hechas por autores del país. Muestra nuestra identidad y nuestra forma de vivir"
+            },
+            {
+                "id": "6a7529b8fe87e1ba552b2b8e",
+                "name": "Musical",
+                "description": "Obra con istorias contadas con canciones y bailes. Gran despliegue de música y talento en vivo."
+            }
+        ]
+    }
+
+
+
+#### Caso 4:
+    Modificar una categoria con usuario "admin"
+
+    Metodo:  PUT
+    URL:     http://localhost:3000/api/categories/6a7529b8fe87e1ba552b2b8e
+    Body (json)
+    {
+        "description": "Espectáculo de canto, actuación y danza con música en vivo."
+    }
+
+    Respuesta esperada:  200 OK
+    {
+        "status": "success",
+        "payload": {
+            "id": "6a7529b8fe87e1ba552b2b8e",
+            "name": "Musical",
+            "description": "Espectáculo de canto, actuación y danza con música en vivo."
+        }
+    }
+
+
+#### Caso 5:
+    Crear nuevo usuario
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/session/register
+    Body (json)
+    {
+        "first_name": "Claudio",
+        "last_name": "Arrau",
+        "email": "claudio@mail.com",
+        "password": "Secreta123"
+    }
+    Respuesta esperada:  201 Created
+    {
+        "status": "success",
+        "message": "Usuario registrado correctamente",
+        "payload": {
+            "id": "6a6c251b96644cca13e6e799",
+            "first_name": "Claudio",
+            "last_name": "Arrau",
+            "email": "claudio@mail.com",
+            "role": "user"
+        }
+    }
+
+#### Caso 6:
+    login con claudio@mail.com
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/session/login
+    Body (json)
+    {
+        "email": "claudio@mail.com",
+        "password": "Password123"
+    }
+
+    Respuesta esperada:  200 OK
+    {
+        "status": "success",
+        "message": "Login correcto"
+    }
+
+
+#### Caso 7:
+    login fallido con claudio@mail.com
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/session/login
+    Body (json)
+    {
+        "email": "claudio@mail.com",
+        "password": "claveIncorrecta"
+    }
+
+    Respuesta esperada:  401 Unauthorized
+    {
+        "status": "error",
+        "message": "Credenciales inválidas"
+    }
+
+    aca me está dando Unauthorized (no he podido capturar bien el mensaje para devolver error manejado)
+
+
+
+#### Caso 8:
+    Crear evento por parte de un usuario con rol "organizer"
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/events
+    Body (json)
+    {
+        "title": "Función de Gala íntima",
+        "description": "Una presentación exclusiva para muy pocos asistentes en Ñuñoa",
+        "category": "6a6f9bbbcdedc19b07ba92cc", 
+        "date": "2026-09-15T20:00:00.000Z",
+        "location": "Teatro UC",
+        "capacity": 50,
+        "price": 15000
+    }
+
+    Respuesta esperada:  201 Created
+    {
+        "status": "success",
+        "payload": {
+            "id": "6a75429c211a85b6b4fdd038",
+            "title": "Función de Gala íntima",
+            "description": "Una presentación exclusiva para muy pocos asistentes en Ñuñoa",
+            "category": "6a6f9bbbcdedc19b07ba92cc",
+            "date": "2026-09-15T20:00:00.000Z",
+            "location": "Teatro UC",
+            "capacity": 50,
+            "price": 15000,
+            "status": "draft",
+            "organizer": {
+                "id": "6a6eba9efd9940335d653bcc"
+            }
+        }
+    }
+
+
+#### Caso 8:
+    Crear evento por parte de un usuario con rol "organizer" con fecha pasada
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/events
+    Body (json)
+    {
+        "title": "Función de Gala íntima",
+        "description": "Una presentación exclusiva para muy pocos asistentes en Ñuñoa",
+        "category": "6a6f9bbbcdedc19b07ba92cc", 
+        "date": "2026-01-15T20:00:00.000Z",
+        "location": "Teatro UC",
+        "capacity": 50,
+        "price": 15000
+    }
+
+    Respuesta esperada:  400 Bad Request
+    {
+        "status": "error",
+        "message": "No se puede crear un evento con fecha pasada"
+    }
+
+
+#### Caso 9:
+    Modificar evento por parte de un usuario con rol "admin"
+
+    Metodo:  PUT
+    URL:     http://localhost:3000/api/events/6a75429c211a85b6b4fdd038
+    Body (json)
+    {
+        "price": 18000
+    }
+
+    Respuesta esperada:  200 OK
+    {
+        "status": "success",
+        "payload": {
+            "id": "6a75429c211a85b6b4fdd038",
+            "title": "Función de Gala íntima",
+            "category": "6a6f9bbbcdedc19b07ba92cc",
+            "date": "2026-09-15T20:00:00.000Z",
+            "location": "Teatro UC",
+            "capacity": 50,
+            "price": 18000,
+            "status": "draft",
+            "organizer": {
+                "id": "6a6eba9efd9940335d653bcc",
+                "first_name": "Jose",
+                "last_name": "Duarte",
+                "email": "jose@mail.com",
+                "role": "organizer"
+            }
+        }
+    }
+
+
+
+
+#### Caso 10:
+    Modificar evento de otro organizer
+
+    Metodo:  PUT
+    URL:     http://localhost:3000/api/events/6a6f9cb6cdedc19b07ba92bf
+    Body (json)
+    {
+        "price": 5000
+    }
+
+    Respuesta esperada:  403 Forbidden
+    {
+        "status": "error",
+        "message": "No tienes permiso para modificar eventos ajenos"
+    }
+
+
+
+#### Caso 11:
+    Listar eventos
+
+    Metodo:  GET
+    URL:     http://localhost:3000/api/events
+
+    Respuesta esperada:  200 OK
+    {
+        "status": "success",
+        "data": [
+            {
+                "id": "6a6f9d0bcdedc19b07ba92c0",
+                "title": "Romeo y Julieta",
+                "category": "Ópera",
+                "date": "2026-08-01T20:00:00.000Z",
+                "location": "Teatro Municipal de Santiago, Agustinas 794, Santiago",
+                "capacity": 100,
+                "price": 20000,
+                "status": "cancelled",
+                "organizer": {
+                    "id": "6a6e5b2e480565606a0df6ac",
+                    "first_name": "Patricio",
+                    "last_name": "Pino",
+                    "email": "patricio@mail.com",
+                    "role": "organizer"
+                }
+            },
+            ...
+        ],
+        "page": 1,
+        "limit": 2,
+        "total": 1,
+        "totalPages": 1
+    }
+
+
+#### Caso 12:
+    Compra de tickets por parte de usuario con rol "user"
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/events/6a6f9cb6cdedc19b07ba92bf/tickets
+    Body (json)
+    {
+        "quantity": 1
+    }    
+
+    Respuesta esperada:  201 Created
+    {
+        "status": "success",
+        "payload": {
+            "id": "6a754cc8e3caeb43c8df8af0",
+            "quantity": 1,
+            "reservationCode": "2182A157",
+            "status": "confirmed",
+            "createdAt": "2026-08-07T03:11:04.209Z",
+            "cancelledAt": null,
+            "user": {
+                "id": "6a6c251b96644cca13e6e708"
+            },
+            "event": {
+                "id": "6a6f9cb6cdedc19b07ba92bf"
+            }
+        }
+    }
+
+    Si vuelve a ejecutarse misma compra
+    
+    Respuesta esperada:  409 Conflict
+    {
+        "status": "error",
+        "message": "Ya tiene una inscripción confirmada para este evento"
+    }
+
+
+
+
+#### Caso 13:
+    Validar capacidad del evento.   Previamente bajé la capacidad del evento a 2.   Considerando la compra del punto anterior de 1 entrada, quedaría solo 1 cupo disponible
+    Vamos a tratar de comprar 2 entradas con otro usuario
+
+    Metodo:  POST
+    URL:     http://localhost:3000/api/events/6a6f9cb6cdedc19b07ba92bf/tickets
+    Body (json)
+    {
+        "quantity": 2
+    }    
+
+    Respuesta esperada:  400 Bad Request
+    {
+        "status": "error",
+        "message": "No hay suficientes cupos disponibles"
+    }
+
+
+
+
+
+#### Caso 14:
+    Usuario cancela compra de ticket
+
+    Metodo:  PATCH
+    URL:     http://localhost:3000/api/events/6a75e56c8f91998b1028af77/cancel
+
+    Respuesta esperada:  200 OK
+{
+    "status": "success",
+    "payload": {
+        "id": "6a75e56c8f91998b1028af77",
+        "quantity": 1,
+        "reservationCode": "69EAB8DE",
+        "status": "cancelled",
+        "createdAt": "2026-08-07T14:02:20.985Z",
+        "cancelledAt": "2026-08-07T15:19:40.754Z",
+        "user": {
+            "id": "6a6c251b96644cca13e6e708",
+            "first_name": "Ana",
+            "last_name": "Pérez",
+            "email": "ana@mail.com",
+            "role": "user"
+        },
+        "event": {
+            "id": "6a6f9cb6cdedc19b07ba92bf",
+            "title": "La contadora de películas",
+            "category": "Drama / Nacional",
+            "date": "2026-09-02T20:00:00.000Z",
+            "location": "Teatro San Ginés, Mallinkrodt 112, Providencia (Barrio Bellavista)",
+            "capacity": 2,
+            "price": 25000,
+            "status": "published",
+            "organizer": {
+                "id": "6a6e5b2e480565606a0df6ac"
+            }
+        }
+    }
+}
+
+
