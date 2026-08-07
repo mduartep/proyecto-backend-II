@@ -1,33 +1,34 @@
-import { ticketRepository } from '../repositories/ticket.repository.js';
-import { eventRepository } from '../repositories/event.repository.js';
+import { TicketRepository } from '../repositories/ticket.repository.js';
+import { EventRepository } from '../repositories/event.repository.js';
 import { transporter } from '../config/mailer.config.js';
 import crypto from 'crypto';
+import { env } from '../config/env.js';
 
-const objTicketRepository = new ticketRepository();
-const objEventRepository = new eventRepository();
+const ticketRepository = new TicketRepository();
+const eventRepository = new EventRepository();
 
-export class ticketService {
+export class TicketService {
     async createTicket(eventId, user, quantity) {
-        if (!quantity || quantity <= 0) throw new Error('400|La cantidad debe ser mayor a 0');
+         if (!quantity || quantity <= 0) {
+            throw new Error('400|La cantidad de tickets debe ser mayor a 0');
+        }
 
-        // 1. Validar Evento
-        const event = await objEventRepository.getEventById(eventId);
-        if (!event) throw new Error('404|Evento no encontrado');
-        if (event.status !== 'published') throw new Error('400|El evento no está disponible para inscripciones');
-        if (event.date <= new Date()) throw new Error('400|No es posible inscribirse a un evento finalizado');
+        const event = await eventRepository.getEventById(eventId);
+        if (!event) throw new Error('404|El evento no existe');
+        if (event.status !== 'published') throw new Error('400|El evento no está publicado');
+        if (new Date(event.date) <= new Date()) throw new Error('400|El evento ya ha finalizado');
 
-        // 2. Validar Duplicados
-        const existingTicket = await objTicketRepository.getActiveTicket(user._id || user.id, eventId);
-        if (existingTicket) throw new Error('409|Ya tienes una inscripción activa para este evento');
+        // Evitar duplicación de ticket activo para el mismo usuario y obra
+        const existingTicket = await ticketRepository.getActiveTicket(user._id || user.id, eventId);
+        if (existingTicket) throw new Error('409|Ya tiene una inscripción confirmada para este evento');
 
-        // 3. Validar Cupos Disponibles
-        const reserved = await objTicketRepository.getReservedQuantity(eventId);
+        // Chequeo de capacidad disponible
+        const reserved = await ticketRepository.getReservedQuantity(eventId);
         const available = event.capacity - reserved;
-        if (quantity > available) throw new Error('400|No hay cupos suficientes disponibles');
+        if (quantity > available) throw new Error('400|No hay suficientes cupos disponibles');
 
-        // 4. Crear Ticket
         const reservationCode = crypto.randomBytes(4).toString('hex').toUpperCase();
-        const ticket = await objTicketRepository.createTicket({
+        const ticket = await ticketRepository.createTicket({
             user: user._id || user.id,
             event: eventId,
             quantity,
@@ -35,15 +36,14 @@ export class ticketService {
             status: 'confirmed'
         });
 
-        // 5. Enviar Email Asíncrono (No usamos await para no bloquear la respuesta)
+        // Envío de notificación por email
         transporter.sendMail({
-            from: process.env.MAIL_FROM,
+            from: env.MAIL_FROM,
             to: user.email,
-            subject: `Inscripción Confirmada: ${event.title}`,
-            html: `<h1>¡Hola ${user.first_name}!</h1>
-                   <p>Tu inscripción para <b>${event.title}</b> ha sido confirmada.</p>
-                   <p>Código de reserva: <strong>${reservationCode}</strong></p>`
-        }).catch(err => console.error('Error enviando email:', err));
+            subject: `Ticket Confirmado: ${event.title}`,
+            html: `<p>Hola ${user.first_name}, tu ticket está confirmado.</p>
+                   <p>Código: <strong>${reservationCode}</strong></p>`
+        }).catch(err => console.error('Error enviando correo de confirmación:', err));
 
         return ticket;
     }
@@ -55,12 +55,11 @@ export class ticketService {
     async cancelTicket(ticketId, user) {
         const ticket = await ticketRepository.getTicketById(ticketId);
         if (!ticket) throw new Error('404|Ticket no encontrado');
-        if (ticket.status === 'cancelled') throw new Error('400|El ticket ya está cancelado');
+        if (ticket.status === 'cancelled') throw new Error('400|El ticket ya se encuentra cancelado');
 
-        // Regla: Solo el dueño o un admin pueden cancelarlo
-        const isOwner = ticket.user.toString() === (user._id || user.id).toString();
+        const isOwner = ticket.user._id.toString() === (user._id || user.id).toString();
         if (!isOwner && user.role !== 'admin') {
-            throw new Error('403|No tienes permiso para cancelar este ticket');
+            throw new Error('403|No tienes permisos para cancelar tickets ajenos');
         }
 
         return await ticketRepository.updateTicket(ticketId, { 
@@ -76,7 +75,7 @@ export class ticketService {
 
         const isOwner = event.organizer.toString() === (user._id || user.id).toString();
         if (!isOwner && user.role !== 'admin') {
-            throw new Error('403|No tienes permiso para ver los inscriptos de este evento');
+            throw new Error('403|No tienes permiso para ver los inscritos de este evento');
         }
 
         return await ticketRepository.getTicketsByEvent(eventId);
