@@ -1,12 +1,11 @@
 import { Router } from 'express';
-import passport from 'passport';
-import { authorizeRoles } from '../middlewares/authorize.middleware.js';
-import { getMyTickets, cancelTicket } from '../controllers/ticket.controller.js';
+import { createTicket, getMyTickets, cancelTicket } from '../controllers/ticket.controller.js';
+import { authenticateJWT } from '../middlewares/auth.middleware.js';
 
 const router = Router();
-const authenticate = passport.authenticate('current', { session: false });
 
-router.get('/my-tickets', authenticate, getMyTickets);
-router.patch('/:tid/cancel', authenticate, cancelTicket);
+router.post('/:eid/tickets', authenticateJWT, createTicket);
+router.get('/my-tickets', authenticateJWT, getMyTickets);
+router.patch('/:tid/cancel', authenticateJWT, cancelTicket);
 
 export default router;

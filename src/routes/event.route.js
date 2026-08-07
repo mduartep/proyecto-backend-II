@@ -1,13 +1,10 @@
 import { Router } from 'express';
-import passport from 'passport';
+import { getEvents, getEventById, createEvent, updateEvent, cancelEvent } from '../controllers/event.controller.js';
+import { authenticateJWT } from '../middlewares/auth.middleware.js';
 import { authorizeRoles } from '../middlewares/authorize.middleware.js';
-import { getEvents, createEvent, updateEvent, getEventById, cancelEvent } from '../controllers/event.controller.js';
 import { createTicket, getTicketsByEvent } from '../controllers/ticket.controller.js';
 
 const router = Router();
-
-// Middleware parael uso de passport
-const authenticate = passport.authenticate('current', { session: false });
 
 
 
@@ -20,22 +17,22 @@ router.get("/", getEvents);
 router.get("/:id", getEventById);
 
 // Inscripción a un evento (Cualquier autenticado)
-router.post('/:eid/tickets', authenticate, createTicket);
+router.post('/:eid/tickets', authenticateJWT, createTicket);
 
 
 
 // ****Rutas Privadas
 
 // Crear un evento (solo organizadores y administradores)
-router.post('/', authenticate, authorizeRoles('organizer', 'admin'), createEvent);
+router.post('/', authenticateJWT, authorizeRoles('organizer', 'admin'), createEvent);
 
 // Actualizar un evento (solo organizadores y administradores)
-router.put('/:id', authenticate, authorizeRoles('organizer', 'admin'), updateEvent);
+router.put('/:id', authenticateJWT, authorizeRoles('organizer', 'admin'), updateEvent);
 
 // Cancelar un evento (solo organizadores y administradores)
-router.patch('/:id/status', authenticate, authorizeRoles('organizer', 'admin'), cancelEvent);
+router.patch('/:id/status', authenticateJWT, authorizeRoles('organizer', 'admin'), cancelEvent);
 
 // Ver tickets de un evento (solo organizadores y administradores)
-router.get('/:eid/tickets', authenticate, authorizeRoles('organizer', 'admin'), getTicketsByEvent);
+router.get('/:eid/tickets', authenticateJWT, authorizeRoles('organizer', 'admin'), getTicketsByEvent);
 
 export default router;
