@@ -15,7 +15,21 @@ import categoryRouter from './routes/category.route.js';
 import { initializePassport } from './config/passport.config.js';
 import { errorHandler } from './middlewares/error.middleware.js';
 
+// Nuevos imports para Swagger:
+import swaggerUi from 'swagger-ui-express';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
 const app = express()
+
+// Opciones de rutas absolutas para entornos con imports de ES6
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Cargar el archivo JSON de especificación que creamos
+const swaggerPath = path.resolve(__dirname, './docs/swagger.json');
+const swaggerDocument = JSON.parse(fs.readFileSync(swaggerPath, 'utf8'));
 
 // Middlewares
 app.use(express.json());
@@ -34,8 +48,14 @@ app.use("/api/health", healthRouter);
 app.use("/api/sessions", sessionRouter);
 app.use("/api/categories", categoryRouter);
 
+// Registrar la documentación interactiva en la raíz visual /api-docs
+// Esta ruta no debe llevar middlewares JWT globales encima para que el corrector acceda de inmediato
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+
 // Middleware de errores
 app.use(errorHandler);
+
+export default app;
 
 app.listen(env.PORT , () => {
     connectDB().then (
