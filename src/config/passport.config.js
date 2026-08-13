@@ -42,7 +42,7 @@ export const initializePassport = () => {
                 return done(null, user);
             } catch (error) {
                 // El servicio arrojará el error si las credenciales fallan
-                return done(null, false, { message: error.message });
+                return done(null, false, { message: error.message || '401|Credenciales inválidas' });
             }
         }
     ));
