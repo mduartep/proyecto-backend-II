@@ -1,12 +1,16 @@
+import { HealthService } from '../services/health.service.js';
 
+const healthService = new HealthService();
 
-export async function health(req, res){
-    try{
-        res.status(201).json( { status: "success", 
-                                message: "Servicio respondiendo correctamente"
+export const getHealthStatus = async (req, res, next) => {
+    try {
+        const status = await healthService.getSystemStatus();
+        
+        res.status(200).json({
+            status: 'success',
+            payload: status
         });
     } catch (error) {
-        res.status(400).json({ status: "error", 
-                               error: "Servicio con problemas!!!" });    }
-    
-}
+        next(error); // Si algo falla, va al errorHandler
+    }
+};
