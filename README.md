@@ -19,11 +19,13 @@ src/
 │   ├── mailer.config.js        # Transporter de Nodemailer
 │   └── passport.config.js      # Estrategias centralizadas de Passport
 ├── controllers/                # Controladores (manejo de peticiones HTTP y respuestas)
+│   ├── health.controller.js    # Controlador de salud
 │   ├── sessions.controller.js  # Controlador de sesiones
 │   ├── events.controller.js    # Controlador de eventos
 │   ├── tickets.controller.js   # Controlador de tickets
 │   └── category.controller.js  # Controlador de categorias
 ├── dao/                        # Métodos e interacciones directas con la base de datos (DAOs)
+│   ├── health.dao.js           # DAO de salud
 │   ├── user.dao.js             # DAO de usuarios
 │   ├── event.dao.js            # DAO de eventos
 │   ├── ticket.dao.js           # DAO de tickets
@@ -43,16 +45,19 @@ src/
 │   ├── ticket.model.js         # Modelo de tickets
 │   └── category.model.js       # Modelo de categorias
 ├── repositories/               # Capa de abstracción sobre el acceso a datos. Capa entre los Servicios y DAOs 
+│   ├── health.repository.js    # Repositorio de salud
 │   ├── user.repository.js      # Repositorio de usuarios
 │   ├── event.repository.js     # Repositorio de eventos
 │   ├── ticket.repository.js    # Repositorio de tickets
 │   └── category.repository.js  # Repositorio de categorias
 ├── routes/                     # Enrutadores que asocian endpoints con middlewares y controladores
+│   ├── health.router.js        # ruta de salud
 │   ├── sessions.router.js      # ruta de sesiones
 │   ├── events.router.js        # ruta de eventos
 │   ├── tickets.router.js       # ruta de tickets
 │   └── category.router.js      # ruta de categorias
 ├── services/                   # Lógica de negocio y validaciones transaccionales
+│   ├── health.service.js       # servicio de chequeo de salud de la API
 │   ├── session.service.js      # servicio (capa de negocios) de sesiones de usuarios
 │   ├── event.service.js        # servicio (capa de negocios) de sesiones de eventos
 │   ├── ticket.service.js       # servicio (capa de negocios) de sesiones de tickets
