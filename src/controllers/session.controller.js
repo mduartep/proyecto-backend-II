@@ -12,7 +12,7 @@ export const registerResponse = async (req, res) => {
     });
 };
 
-export const loginResponse = async (req, res) => {
+export const loginResponse = async (req, res,next) => {
     try {
         // Preparamos payload seguro para guardar en el JWT
         const tokenUser = {

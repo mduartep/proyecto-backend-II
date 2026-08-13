@@ -43,9 +43,16 @@ export class SessionService {
         const normalizedEmail = await normalizeEmail(email);
         const user = await userRepository.getUserByEmail(normalizedEmail);
 
-        // Mensaje genérico por seguridad (evita enumeración de usuarios)
+        // validar existencia de usuario
+        if (!user) {
+            console.log(`Intento de login fallido: El correo ${normalizedEmail} no existe.`);
+            throw new Error('401|Credenciales inválidas');
+        }
+
+        // validar si la contraseña es correcta
         const validPass = await isValidPassword(password, user.password);
-        if (!user || !validPass) {
+        if (!validPass) {
+            console.log(`Intento de login fallido: Contraseña incorrecta para ${normalizedEmail}.`);
             throw new Error('401|Credenciales inválidas');
         }
 
