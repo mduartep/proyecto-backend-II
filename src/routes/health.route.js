@@ -1,8 +1,15 @@
-import { Router } from "express";
-import { health } from "../controllers/health.controller.js";
+
+import { Router } from 'express';
+import mongoose from 'mongoose';
 
 const router = Router();
 
-router.get("/", health);
+router.get('/', (req, res) => {
+    res.status(200).json({
+        status: 'success',
+        uptime: process.uptime(),
+        database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
+    });
+});
 
 export default router;
