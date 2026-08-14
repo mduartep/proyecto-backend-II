@@ -3,7 +3,7 @@
   "info": {
     "title": "TeatroNow API 🎭",
     "version": "1.0.0",
-    "description": "Especificación interactiva de la API para la gestión de obras teatrales, categorías, control de usuarios, sesiones y venta de tickets."
+    "description": "Especificación interactiva de la API para la gestión de espectáculos teatrales, clasificación por categorías, control de usuarios, sesiones y venta de tickets."
   },
   "servers": [
     {
@@ -79,7 +79,7 @@
   "paths": {
     "/health": {
       "get": {
-        "summary": "Obtener el estado de salud de la API (Health)",
+        "summary": "Obtener el estado de salud de la API",
         "tags": ["Sistema"],
         "responses": {
           "200": {
@@ -102,7 +102,7 @@
     },
     "/sessions/register": {
       "post": {
-        "summary": "Registrar un usuario común",
+        "summary": "Registrar un usuario",
         "tags": ["Sesiones"],
         "requestBody": {
           "required": true,
@@ -162,7 +162,7 @@
         },
         "responses": {
           "200": {
-            "description": "Login exitoso. Se establece la cookie HttpOnly 'currentUser'.",
+            "description": "Login exitoso",
             "content": {
               "application/json": {
                 "schema": {
@@ -288,9 +288,60 @@
         }
       }
     },
+    "/categories/{id}": {
+      "put": {
+        "summary": "Modificar una categoría existente (Sólo Admin)",
+        "tags": ["Categorías"],
+        "security": [{ "cookieAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID único de la categoría a modificar",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "example": "Musicales" },
+                  "description": { "type": "string", "example": "Espectáculo de canto, actuación y danza con música en vivo." }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Categoría modificada con éxito.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "success" },
+                    "payload": { "$ref": "#/components/schemas/Category" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "No autenticado" },
+          "403": { "description": "No tienes privilegios de Administrador" },
+          "404": { "description": "La categoría no existe" }
+        }
+      }
+    },
     "/events": {
       "get": {
-        "summary": "Listar eventos con filtros, paginación y ordenamiento",
+        "summary": "Listar eventos/obras",
         "tags": ["Eventos"],
         "parameters": [
           { "name": "status", "in": "query", "schema": { "type": "string" }, "description": "Filtrar por estado (draft/published/cancelled)" },
@@ -301,7 +352,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Listado paginado de eventos.",
+            "description": "Listado paginado de eventos/obras",
             "content": {
               "application/json": {
                 "schema": {
@@ -346,7 +397,7 @@
         },
         "responses": {
           "201": {
-            "description": "Evento creado en borrador (draft) de manera exitosa.",
+            "description": "Evento creado de manera exitosa",
             "content": {
               "application/json": {
                 "schema": {
@@ -374,7 +425,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Detalle del evento teatral.",
+            "description": "Detalle del evento teatral",
             "content": {
               "application/json": {
                 "schema": {
@@ -432,6 +483,44 @@
         }
       }
     },
+    "/events/{id}/status": {
+      "patch": {
+        "summary": "Cancelar un evento/obra (Sólo creador o Admin)",
+        "tags": ["Eventos"],
+        "security": [{ "cookieAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID único del evento a cancelar",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Evento cancelado exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "success" },
+                    "payload": { "$ref": "#/components/schemas/Event" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "No se puede cancelar un evento finalizado" },
+          "401": { "description": "No autenticado" },
+          "403": { "description": "No tienes permisos de creador u Admin para modificar este evento" },
+          "404": { "description": "El evento no existe" }
+        }
+      }
+    },
     "/events/{eid}/tickets": {
       "post": {
         "summary": "Inscribirse / Comprar tickets para un evento",
@@ -456,7 +545,7 @@
         },
         "responses": {
           "201": {
-            "description": "Ticket generado con éxito. Notificación por email despachada.",
+            "description": "Ticket generado con éxito.",
             "content": {
               "application/json": {
                 "schema": {
@@ -503,7 +592,7 @@
     },
     "/tickets/{tid}/cancel": {
       "patch": {
-        "summary": "Cancelar inscripción/ticket (Soft Delete)",
+        "summary": "Cancelar ticket",
         "tags": ["Tickets"],
         "security": [{ "cookieAuth": [] }],
         "parameters": [
@@ -511,7 +600,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Inscripción cancelada. Vacante liberada de forma automática.",
+            "description": "Ticket cancelado. Vacante liberada",
             "content": {
               "application/json": {
                 "schema": {

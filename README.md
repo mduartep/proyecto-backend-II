@@ -75,7 +75,7 @@ La API implementa un control de acceso basado en roles combinado con políticas 
 
 
 | Endpoint |  Método | User | Organizer | Admin | Descripción | 
-| ------ | ------  | ------ | ------ | ------ | ------ |
+|:------ |:------:|:------:|:------:|:------:|:------ |
 |/api/health|GET|✅|✅|✅|Comprobar la salud del sistema
 |/api/sessions/register|POST|✅|✅|✅|Registro de usuarios
 |/api/sessions/login|POST|✅|✅|✅|Inicio de sesión
